@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" manifest="cache.manifest">
+
+<head>
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIKÉ // PS4 9.00-11.02 HOST / 2.4B18.12</title>
+    <style>
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; }
+        body {
+            background: #0b0e14;
+            color: #e8eaf0;
+            font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 17px;
+            line-height: 1.5;
+        }
+        a { color: #4da3ff; }
+        .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 20px; }
+
+        /* Header */
+        .header { border-bottom: 2px solid #0070d1; padding-bottom: 18px; }
+        .header h1 { font-size: 42px; font-weight: 800; letter-spacing: 1px; margin: 0; color: #ffffff; }
+        .header h1 span { color: #0070d1; }
+        .header .tagline { color: #9aa3b2; font-size: 18px; margin: 6px 0 0; }
+        .header .author { color: #c6ccd8; font-size: 15px; margin: 10px 0 0; }
+        .header .author a { color: #4da3ff; text-decoration: none; font-weight: 700; }
+        .header .author a:hover { text-decoration: underline; }
+
+        /* Section titles */
+        h2 { font-size: 22px; margin: 28px 0 14px; color: #ffffff; }
+        h2 span { color: #0070d1; }
+        .note { color: #9aa3b2; font-size: 15px; }
+        #UA { color: #9aa3b2; display: block; font-size: 15px; margin-top: 10px; overflow-wrap: anywhere; }
+        /* Offline cache stage (upstream inline script target) */
+        #cache { color: #9aa3b2; font-size: 15px; margin: 6px 0 0; min-height: 16px; }
+        #cache.cacheok { color: #4da3ff; }
+
+        /* Status / exploit output */
+        .status {
+            background: #141a26;
+            border: 1px solid #232c3d;
+            border-top: 4px solid #0070d1;
+            border-radius: 8px;
+            margin-top: 20px;
+            padding: 18px 16px;
+        }
+        .status-label {
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .status-label span { color: #0070d1; }
+        /* logger target in src/misc.js - keep id, pre-wrap and bounds */
+        #console {
+            background: #0b0e14;
+            border: 1px solid #232c3d;
+            border-radius: 8px;
+            color: #e8eaf0;
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.45;
+            max-height: 132px;
+            min-height: 42px;
+            overflow: auto;
+            padding: 10px 14px;
+            white-space: pre-wrap;
+        }
+
+        /* Controls */
+        .controls {
+            background: #141a26;
+            border: 1px solid #232c3d;
+            border-top: 4px solid #0070d1;
+            border-radius: 8px;
+            margin-top: 14px;
+            padding: 18px 16px;
+        }
+        .section-title {
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .section-title span { color: #0070d1; }
+        #kernel-options { align-items: center; display: flex; flex-wrap: wrap; gap: 10px 14px; }
+        .chain-label { color: #9aa3b2; font-size: 15px; }
+        .chain-options { display: flex; gap: 8px; }
+        #kernel-options input[type="radio"] { height: 1px; opacity: 0; position: absolute; width: 1px; }
+        .chain-option,
+        #jeilbrek,
+        #reloadBtn,
+        .auto-jb-label {
+            background: #0b0e14;
+            border: 1px solid #232c3d;
+            border-radius: 8px;
+            color: #e8eaf0;
+            cursor: pointer;
+            font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 17px;
+            min-height: 48px;
+            padding: 10px 14px;
+        }
+        #kernel-options input[type="radio"]:focus + .chain-option,
+        #kernel-options input[type="radio"]:checked + .chain-option,
+        .chain-option:hover,
+        #jeilbrek:hover,
+        #jeilbrek:focus,
+        #reloadBtn:hover,
+        #reloadBtn:focus,
+        .auto-jb-label:hover {
+            background: #1a2233;
+            border-color: #0070d1;
+            outline: none;
+        }
+        #kernel-options input[type="radio"]:checked + .chain-option {
+            background: #0070d1;
+            border-color: #0070d1;
+            color: #ffffff;
+        }
+        #jeilbrek:disabled { cursor: wait; opacity: .55; }
+        .auto-jb { align-items: center; display: flex; gap: 8px; }
+        .auto-jb-label { align-items: center; display: flex; font-size: 14px; }
+        #autoJbInput { height: 18px; width: 18px; }
+
+        /* Theme backgrounds (dark overlay keeps text readable) */
+        body.theme-realmadrid { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../../theme-realmadrid.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-barcelona { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../../theme-barcelona.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-jujutsu { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../../theme-jujutsu.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-naruto { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../../theme-naruto.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-onepiece { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../../theme-onepiece.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-dragonball { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../../theme-dragonball.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-aot { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../../theme-aot.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-sololeveling { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../../theme-sololeveling.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-hunter { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../../theme-hunter.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-hisoka { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../../theme-hisoka.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-got { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../../theme-got.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+
+        /* Footer */
+        .footer { border-top: 1px solid #232c3d; color: #9aa3b2; font-size: 15px; margin-top: 30px; padding-top: 16px; text-align: center; }
+        .footer a { color: #4da3ff; text-decoration: none; font-weight: 700; }
+        .footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 760px) {
+            .header h1 { font-size: 32px; }
+            #kernel-options { align-items: flex-start; flex-direction: column; }
+            .chain-options { width: 100%; }
+            .chain-option { flex: 1; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="header">
+            <h1>RIK<span>É</span> // PS4 HOSTS</h1>
+            <p class="tagline">CSSFontFace host for PS4 firmware 9.00–11.02.</p>
+            <p class="author">Author: Riké // Telegram: <a href="https://t.me/rsalamouu">@Rsalamouu</a></p>
+        </div>
+
+        <h2>CSSFontFace <span>9.00-11.02</span> host</h2>
+        <p class="note">Offline GoldHEN loader for PS4 firmware 9.00–11.02.</p>
+        <p class="note">CSSFontFace chain ready. GoldHEN v2.4b18.12 staged. Offline cache ready.</p>
+        <p id="UA">Running on:</p>
+        <p id="cache">Checking offline cache...</p>
+
+        <div class="status">
+            <div class="status-label">Exploit <span>output</span></div>
+            <pre id="console">Ready. Awaiting execution...</pre>
+        </div>
+
+        <section class="controls">
+            <div class="section-title">Exploit <span>control</span></div>
+            <form id="kernel-options">
+                <span class="chain-label">Kernel chain</span>
+                <div class="chain-options">
+                    <input type="radio" name="kernel" id="netctrl-exploit" value="netctrl">
+                    <label class="chain-option" for="netctrl-exploit">Poops</label>
+                    <input type="radio" name="kernel" id="lapse-exploit" value="lapse">
+                    <label class="chain-option" for="lapse-exploit">Lapse</label>
+                </div>
+                <button id="jeilbrek" type="button">Jailbreak</button>
+                <button id="reloadBtn" type="button">Reload</button>
+                <div class="auto-jb">
+                    <label class="auto-jb-label" for="autoJbInput" id="autoJbLabel">Auto Jailbreak</label>
+                    <input id="autoJbInput" type="checkbox">
+                </div>
+            </form>
+        </section>
+
+        <div class="footer">
+            Author: Riké // Telegram: <a href="https://t.me/rsalamouu">@Rsalamouu</a>
+        </div>
+    </div>
+
+    <script src="src/main.js"></script>
+    <script src="includes/script.js"></script>
+
+    <script>
+    (function () {
+        var cache = window.applicationCache;
+        var status = document.getElementById('cache');
+
+        function show(message, ready) {
+            if (!status) return;
+            status.textContent = message;
+            status.className = ready ? 'cacheok' : '';
+        }
+
+        if (!cache || !document.documentElement.hasAttribute('manifest')) {
+            show('Application cache unavailable');
+            return;
+        }
+
+        cache.addEventListener('checking', function () {
+            show('Checking offline cache...');
+        }, false);
+        cache.addEventListener('downloading', function () {
+            show('Installing offline cache...');
+        }, false);
+        cache.addEventListener('progress', function (event) {
+            if (event && event.total > 0) {
+                show('Caching ' + Math.round(event.loaded / event.total * 100) + '%');
+            }
+        }, false);
+        cache.addEventListener('cached', function () {
+            show('Cached for offline use', true);
+        }, false);
+        cache.addEventListener('noupdate', function () {
+            show('Cached — offline ready', true);
+        }, false);
+        cache.addEventListener('updateready', function () {
+            show('Cache update ready', true);
+        }, false);
+        cache.addEventListener('error', function () {
+            if (cache.status === cache.IDLE ||
+                cache.status === cache.UPDATEREADY) {
+                show('Cached — offline ready', true);
+            } else {
+                show('Cache failed — check the connection and retry manually');
+            }
+        }, false);
+        cache.addEventListener('obsolete', function () {
+            show('Cache obsolete — clear browser data and reload');
+        }, false);
+
+        if (!navigator.onLine) {
+            show('Offline — using cached resources', true);
+        } else if (cache.status === cache.UPDATEREADY) {
+            show('Cache updated — reloading...', true);
+        } else if (cache.status === cache.IDLE) {
+            show('Cached — offline ready', true);
+        }
+    }());
+    </script>
+    <script>
+        (function () { var KEY = "rikehost_theme"; var THEMES = ["default", "realmadrid", "barcelona", "jujutsu", "naruto", "onepiece", "dragonball", "aot", "sololeveling", "hunter", "hisoka", "got"]; function validTheme(id) { var i; for (i = 0; i < THEMES.length; i++) { if (THEMES[i] === id) { return true; } } return false; } function applyTheme(id) { var c = document.body.className; var i; for (i = 0; i < THEMES.length; i++) { c = (" " + c + " ").replace(" theme-" + THEMES[i] + " ", " "); } c = c.replace(/^\s+|\s+$/g, ""); if (id !== "default") { c = (c + " theme-" + id).replace(/^\s+|\s+$/g, ""); } document.body.className = c; } var saved = "default"; try { var stored = localStorage.getItem(KEY); if (stored && validTheme(stored)) { saved = stored; } } catch (e) {} applyTheme(saved); })();
+    </script>
+
+</body>
+
+</html>

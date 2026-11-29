@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ar" manifest="cache.manifest">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIKÉ // PS4 7.00-8.52 HOST / GOLDHEN</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+        background: #0b0e14;
+        color: #e8eaf0;
+        font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.5;
+    }
+    a { color: #4da3ff; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 20px; }
+
+    /* Header */
+    .header { border-bottom: 2px solid #0070d1; padding-bottom: 18px; }
+    .header h1 { font-size: 42px; font-weight: 800; letter-spacing: 1px; margin: 0; color: #ffffff; }
+    .header h1 span { color: #0070d1; }
+    .header .tagline { color: #9aa3b2; font-size: 18px; margin: 6px 0 0; }
+    .header .author { color: #c6ccd8; font-size: 15px; margin: 10px 0 0; }
+    .header .author a { color: #4da3ff; text-decoration: none; font-weight: 700; }
+    .header .author a:hover { text-decoration: underline; }
+
+    /* Language switcher */
+    .lang-row { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: center; align-items: center; gap: 8px; margin-top: 18px; }
+    .lang-label { color: #9aa3b2; font-size: 15px; font-weight: 700; }
+    .lang-btn {
+        background: #141a26;
+        border: 1px solid #232c3d;
+        border-radius: 8px;
+        color: #e8eaf0;
+        cursor: pointer;
+        font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 15px;
+        padding: 8px 14px;
+    }
+    .lang-btn:hover, .lang-btn:focus { border-color: #0070d1; outline: none; }
+    .lang-btn.active { background: #0070d1; border-color: #0070d1; color: #ffffff; font-weight: 700; }
+
+    /* Section titles */
+    h2 { font-size: 22px; margin: 28px 0 14px; color: #ffffff; }
+    h2 span { color: #0070d1; }
+
+    .note { color: #9aa3b2; font-size: 15px; }
+    .fwline { color: #9aa3b2; font-size: 15px; margin: 0 0 14px; }
+    .fwline b { color: #ffffff; }
+
+    /* Ready list */
+    .ready { list-style: none; margin: 0 0 6px; padding: 0; }
+    .ready li { color: #c6ccd8; margin: 6px 0; }
+    .ready li::before { color: #0070d1; content: "\2713  "; font-weight: 700; }
+
+    /* Status card */
+    .status {
+        background: #141a26;
+        border: 1px solid #232c3d;
+        border-top: 4px solid #0070d1;
+        border-radius: 8px;
+        padding: 18px 16px;
+    }
+    #state { color: #ffffff; font-size: 22px; font-weight: 700; line-height: 1.25; margin: 0 0 10px; }
+    #det { color: #9aa3b2; font-size: 15px; margin: 0 0 6px; }
+    #det b { color: #ffffff; }
+    #cache { color: #9aa3b2; font-size: 15px; margin: 0 0 10px; min-height: 22px; }
+    #cache.cacheok { color: #4da3ff; }
+    #console { display: none !important; }
+    #msgs {
+        border-left: 2px solid #0070d1;
+        color: #4da3ff;
+        font-size: 17px;
+        margin-top: 10px;
+        padding: 4px 10px;
+    }
+    .ok { color: #4da3ff; }
+    .bad { color: #ff9b9b; }
+    .warn { color: #e1bd72; }
+
+    /* Theme picker */
+    .theme-row { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 -5px; }
+    .theme-btn {
+        -webkit-box-flex: 1; -webkit-flex: 1 1 200px; flex: 1 1 200px;
+        background: #141a26;
+        border: 1px solid #232c3d;
+        border-radius: 8px;
+        color: #e8eaf0;
+        cursor: pointer;
+        font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 15px;
+        margin: 5px;
+        padding: 12px 14px;
+        text-align: center;
+    }
+    .theme-btn:hover, .theme-btn:focus { border-color: #0070d1; outline: none; }
+    .theme-btn.active { background: #0070d1; border-color: #0070d1; color: #ffffff; font-weight: 700; }
+
+    /* Footer */
+    .footer { border-top: 1px solid #232c3d; color: #9aa3b2; font-size: 15px; margin-top: 30px; padding-top: 16px; text-align: center; }
+    .footer a { color: #4da3ff; text-decoration: none; font-weight: 700; }
+    .footer a:hover { text-decoration: underline; }
+
+    /* Theme backgrounds (dark overlay keeps text readable) */
+    body.theme-realmadrid { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-realmadrid.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+    body.theme-barcelona { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-barcelona.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+    body.theme-jujutsu { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-jujutsu.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+    body.theme-naruto { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-naruto.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+    body.theme-onepiece { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-onepiece.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+    body.theme-dragonball { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-dragonball.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+    body.theme-aot { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-aot.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+    body.theme-sololeveling { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-sololeveling.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+    body.theme-hunter { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-hunter.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+    body.theme-hisoka { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-hisoka.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+    body.theme-got { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-got.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+</style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="header">
+            <h1>RIK<span>É</span> // PS4 HOSTS</h1>
+            <p class="tagline" data-i18n="tagline">PSFree + Lapse host for PS4 firmware 7.00 – 8.52 with GoldHEN.</p>
+            <p class="author">Author: Riké // Telegram: <a href="https://t.me/rsalamouu">@Rsalamouu</a></p>
+        </div>
+
+        <div class="lang-row">
+            <span class="lang-label" data-i18n="langLabel">Language</span>
+            <button class="lang-btn" data-lang="ar" type="button">العربية</button>
+            <button class="lang-btn" data-lang="en" type="button">English</button>
+            <button class="lang-btn" data-lang="fr" type="button">Français</button>
+        </div>
+
+        <h2 data-i18n="pageTitle">PSFree <span>7.00 – 8.52</span> host</h2>
+        <p class="fwline" data-i18n="fwLine">Firmware <b>7.00 – 8.52</b> ready.</p>
+        <ul class="ready">
+            <li data-i18n="ready1">PSFree + Lapse chain ready</li>
+            <li data-i18n="ready2">GoldHEN v2.4b18.14 staged</li>
+            <li data-i18n="ready3">Offline cache ready</li>
+        </ul>
+
+        <section class="status" id="wrap">
+            <div id="state">Detecting firmware...</div>
+            <div id="det"></div>
+            <div id="cache"></div>
+            <div id="msgs">Ready to Jailbreak</div>
+            <pre id="console" style="display:none" aria-hidden="true"></pre>
+        </section>
+        <p class="note" data-i18n="note">This host supports PS4 7.00, 7.01, 7.02, 7.50, 7.51, 7.55, 8.00, 8.01, 8.03, 8.50 and 8.52 only. Stay on this page — once your firmware is detected and the offline cache is ready, the jailbreak starts automatically.</p>
+
+        <h2 data-i18n="themesTitle">Themes</h2>
+        <p class="note" data-i18n="themesNote">Pick a background for this page. Your choice is saved on this browser.</p>
+        <div class="theme-row">
+            <button class="theme-btn" data-theme="default" type="button">Default</button>
+            <button class="theme-btn" data-theme="realmadrid" type="button">Real Madrid</button>
+            <button class="theme-btn" data-theme="barcelona" type="button">Barcelona</button>
+            <button class="theme-btn" data-theme="jujutsu" type="button">Jujutsu Kaisen</button>
+            <button class="theme-btn" data-theme="naruto" type="button">Naruto</button>
+            <button class="theme-btn" data-theme="onepiece" type="button">One Piece</button>
+            <button class="theme-btn" data-theme="dragonball" type="button">Dragon Ball</button>
+            <button class="theme-btn" data-theme="aot" type="button">Attack on Titan</button>
+            <button class="theme-btn" data-theme="sololeveling" type="button">Solo Leveling</button>
+            <button class="theme-btn" data-theme="hunter" type="button">Hunter × Hunter (Killua)</button>
+            <button class="theme-btn" data-theme="hisoka" type="button">Hunter × Hunter (Hisoka)</button>
+            <button class="theme-btn" data-theme="got" type="button">Game of Thrones</button>
+        </div>
+
+        <div class="footer">
+            Author: Riké // Telegram: <a href="https://t.me/rsalamouu">@Rsalamouu</a>
+        </div>
+    </div>
+
+<script>
+(function () {
+    /* ---------- i18n (ar / en / fr, default ar) ---------- */
+    var STRINGS = {
+        ar: {
+            tagline: "مضيف PSFree + Lapse لأجهزة PS4 بإصدار 7.00 – 8.52 مع GoldHEN.",
+            langLabel: "اللغة",
+            pageTitle: "مضيف PSFree <span>7.00 – 8.52</span>",
+            fwLine: "الإصدار <b>7.00 – 8.52</b> جاهز.",
+            ready1: "سلسلة PSFree + Lapse جاهزة",
+            ready2: "GoldHEN v2.4b18.14 جاهز",
+            ready3: "التخزين دون اتصال جاهز",
+            note: "هذا المضيف يدعم فقط أجهزة PS4 بإصدارات 7.00، 7.01، 7.02، 7.50، 7.51، 7.55، 8.00، 8.01، 8.03، 8.50 و 8.52. ابقَ في هذه الصفحة — بمجرد اكتشاف إصدار جهازك وجاهزية التخزين دون اتصال، يبدأ الجيلبريك تلقائياً.",
+            themesTitle: "السمات",
+            themesNote: "اختر خلفية لهذه الصفحة. يتم حفظ اختيارك في هذا المتصفح.",
+            stateDetecting: "جارٍ اكتشاف الإصدار...",
+            stateLoading: "جارٍ تحميل GoldHEN v2.4b18.14...",
+            stateUnsupported: "إصدار غير مدعوم — تم إيقاف التنفيذ",
+            stateCacheFail: "فشل التخزين — اضغط X أو انقر للتشغيل أونلاين",
+            stateCacheTimeout: "انتهت مهلة التخزين — اضغط X أو انقر للتشغيل أونلاين",
+            stateCacheObsolete: "التخزين قديم — امسح بيانات المتصفح وأعد فتح المضيف",
+            stateLoadError: "تعذّر تحميل ملفات الثغرة. امسح بيانات المتصفح وأعد فتح المضيف.",
+            stateSessionFail: "التخزين المؤقت غير متاح — اضغط X للمتابعة",
+            detFirmware: "الإصدار",
+            detSupported: "مدعوم",
+            detUnsupported: "غير مدعوم",
+            cacheWaiting: "جارٍ انتظار التخزين دون اتصال...",
+            cacheDownloading: "جارٍ التخزين للاستخدام دون اتصال...",
+            cacheProgress: "جارٍ التخزين",
+            cacheReady: "تم التخزين — جاهز دون اتصال",
+            cacheOffline: "دون اتصال — يتم استخدام الملفات المخزّنة",
+            cacheUnavailable: "التخزين دون اتصال غير متاح",
+            cacheFailedShort: "التخزين غير متاح",
+            cacheObsoleteShort: "التخزين قديم — امسح بيانات المتصفح",
+            cacheReloading: "التخزين جاهز — إعادة تحميل مرة واحدة",
+            cacheChecking: "تم التخزين — جارٍ التحقق من التحديثات...",
+            cacheTimeoutShort: "انتهت مهلة التحقق من التخزين",
+            msgsReady: "جاهز للجيلبريك"
+        },
+        en: {
+            tagline: "PSFree + Lapse host for PS4 firmware 7.00 – 8.52 with GoldHEN.",
+            langLabel: "Language",
+            pageTitle: "PSFree <span>7.00 – 8.52</span> host",
+            fwLine: "Firmware <b>7.00 – 8.52</b> ready.",
+            ready1: "PSFree + Lapse chain ready",
+            ready2: "GoldHEN v2.4b18.14 staged",
+            ready3: "Offline cache ready",
+            note: "This host supports PS4 7.00, 7.01, 7.02, 7.50, 7.51, 7.55, 8.00, 8.01, 8.03, 8.50 and 8.52 only. Stay on this page — once your firmware is detected and the offline cache is ready, the jailbreak starts automatically.",
+            themesTitle: "Themes",
+            themesNote: "Pick a background for this page. Your choice is saved on this browser.",
+            stateDetecting: "Detecting firmware...",
+            stateLoading: "Loading GoldHEN v2.4b18.14...",
+            stateUnsupported: "UNSUPPORTED FIRMWARE — execution stopped",
+            stateCacheFail: "CACHE FAILED — press X or tap to run online",
+            stateCacheTimeout: "CACHE TIMEOUT — press X or tap to run online",
+            stateCacheObsolete: "CACHE OBSOLETE — clear browser data and reopen the host",
+            stateLoadError: "Failed to load the exploit files. Clear browser data and reopen the host.",
+            stateSessionFail: "SESSION STORAGE UNAVAILABLE — press X to continue",
+            detFirmware: "firmware",
+            detSupported: "supported",
+            detUnsupported: "unsupported",
+            cacheWaiting: "waiting for offline cache...",
+            cacheDownloading: "caching for offline use...",
+            cacheProgress: "caching",
+            cacheReady: "cached — offline ready",
+            cacheOffline: "offline — using cached files",
+            cacheUnavailable: "application cache unavailable",
+            cacheFailedShort: "cache unavailable",
+            cacheObsoleteShort: "cache obsolete — clear browser data",
+            cacheReloading: "cache ready — reloading once",
+            cacheChecking: "cached — checking for updates...",
+            cacheTimeoutShort: "cache check timed out",
+            msgsReady: "Ready to Jailbreak"
+        },
+        fr: {
+            tagline: "Hôte PSFree + Lapse pour PS4 firmware 7.00 – 8.52 avec GoldHEN.",
+            langLabel: "Langue",
+            pageTitle: "Hôte PSFree <span>7.00 – 8.52</span>",
+            fwLine: "Firmware <b>7.00 – 8.52</b> prêt.",
+            ready1: "Chaîne PSFree + Lapse prête",
+            ready2: "GoldHEN v2.4b18.14 prêt",
+            ready3: "Cache hors ligne prêt",
+            note: "Cet hôte prend en charge uniquement les PS4 en 7.00, 7.01, 7.02, 7.50, 7.51, 7.55, 8.00, 8.01, 8.03, 8.50 et 8.52. Restez sur cette page — une fois votre firmware détecté et le cache hors ligne prêt, le jailbreak démarre automatiquement.",
+            themesTitle: "Thèmes",
+            themesNote: "Choisissez un arrière-plan pour cette page. Votre choix est enregistré dans ce navigateur.",
+            stateDetecting: "Détection du firmware...",
+            stateLoading: "Chargement de GoldHEN v2.4b18.14...",
+            stateUnsupported: "FIRMWARE NON PRIS EN CHARGE — exécution arrêtée",
+            stateCacheFail: "ÉCHEC DU CACHE — appuyez sur X ou touchez pour lancer en ligne",
+            stateCacheTimeout: "DÉLAI DU CACHE DÉPASSÉ — appuyez sur X ou touchez pour lancer en ligne",
+            stateCacheObsolete: "CACHE OBSOLÈTE — effacez les données du navigateur et rouvrez l'hôte",
+            stateLoadError: "Échec du chargement des fichiers de l'exploit. Effacez les données du navigateur et rouvrez l'hôte.",
+            stateSessionFail: "STOCKAGE DE SESSION INDISPONIBLE — appuyez sur X pour continuer",
+            detFirmware: "firmware",
+            detSupported: "pris en charge",
+            detUnsupported: "non pris en charge",
+            cacheWaiting: "attente du cache hors ligne...",
+            cacheDownloading: "mise en cache pour une utilisation hors ligne...",
+            cacheProgress: "mise en cache",
+            cacheReady: "mis en cache — prêt hors ligne",
+            cacheOffline: "hors ligne — utilisation des fichiers en cache",
+            cacheUnavailable: "cache d'application indisponible",
+            cacheFailedShort: "cache indisponible",
+            cacheObsoleteShort: "cache obsolète — effacez les données du navigateur",
+            cacheReloading: "cache prêt — rechargement unique",
+            cacheChecking: "mis en cache — vérification des mises à jour...",
+            cacheTimeoutShort: "délai de vérification du cache dépassé",
+            msgsReady: "Prêt pour le jailbreak"
+        }
+    };
+    var LANG_KEY = "rikehost_lang";
+    var LANGS = ["ar", "en", "fr"];
+    var currentLang = "ar";
+    var chainLaunched = false;
+
+    function validLang(id) {
+        var i;
+        for (i = 0; i < LANGS.length; i++) {
+            if (LANGS[i] === id) { return true; }
+        }
+        return false;
+    }
+    function t(key) {
+        if (STRINGS[currentLang] && STRINGS[currentLang][key] !== undefined) {
+            return STRINGS[currentLang][key];
+        }
+        return STRINGS.en[key] || key;
+    }
+
+    /* ---------- live status text (re-rendered on language change) ---------- */
+    var stateEl = document.getElementById("state");
+    var detEl = document.getElementById("det");
+    var cacheEl = document.getElementById("cache");
+    var msgsEl = document.getElementById("msgs");
+    var curState = { key: "stateDetecting", cls: "" };
+    var curCache = { key: "", ok: false, pct: null };
+
+    function renderState() {
+        stateEl.textContent = t(curState.key);
+        stateEl.className = curState.cls || "";
+    }
+    function setState(key, cssClass) {
+        curState.key = key;
+        curState.cls = cssClass || "";
+        renderState();
+    }
+    function renderCache() {
+        if (!curCache.key) { cacheEl.textContent = ""; cacheEl.className = ""; return; }
+        var text = t(curCache.key);
+        if (curCache.pct !== null) { text = text + " " + curCache.pct + "%"; }
+        cacheEl.textContent = text;
+        cacheEl.className = curCache.ok ? "cacheok" : "";
+    }
+    function setCache(key, ok, pct) {
+        curCache.key = key;
+        curCache.ok = !!ok;
+        curCache.pct = (pct === undefined || pct === null) ? null : pct;
+        renderCache();
+    }
+
+    function applyLang(lang) {
+        var i, els, el, key;
+        if (!validLang(lang)) { lang = "ar"; }
+        currentLang = lang;
+        try { document.documentElement.setAttribute("lang", lang); } catch (e) {}
+        try { document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr"); } catch (e) {}
+        els = document.querySelectorAll("[data-i18n]");
+        for (i = 0; i < els.length; i++) {
+            el = els[i];
+            key = el.getAttribute("data-i18n");
+            if (t(key) !== undefined) { el.innerHTML = t(key); }
+        }
+        /* #msgs belongs to the exploit chain once it has launched: never
+           overwrite the chain's own messages after that point. */
+        if (!chainLaunched && msgsEl) { msgsEl.textContent = t("msgsReady"); }
+        renderState();
+        renderCache();
+        renderDet();
+        var btns = document.querySelectorAll(".lang-btn");
+        for (i = 0; i < btns.length; i++) {
+            var b = btns[i];
+            var cls = (" " + b.className + " ").replace(" active ", " ");
+            if (b.getAttribute("data-lang") === lang) { cls = cls + "active "; }
+            b.className = cls.replace(/^\s+|\s+$/g, "");
+        }
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    }
+
+    /* ---------- theme system (localStorage rikehost_theme) ---------- */
+    var THEME_KEY = "rikehost_theme";
+    var THEMES = ["default", "realmadrid", "barcelona", "jujutsu", "naruto", "onepiece", "dragonball", "aot", "sololeveling", "hunter", "hisoka", "got"];
+    var themeBtns = document.querySelectorAll(".theme-btn");
+    function validTheme(id) {
+        var i;
+        for (i = 0; i < THEMES.length; i++) {
+            if (THEMES[i] === id) { return true; }
+        }
+        return false;
+    }
+    function applyTheme(id) {
+        document.body.className = (id === "default") ? "" : "theme-" + id;
+        var i, b, cls;
+        for (i = 0; i < themeBtns.length; i++) {
+            b = themeBtns[i];
+            cls = (" " + b.className + " ").replace(" active ", " ");
+            if (b.getAttribute("data-theme") === id) { cls = cls + "active "; }
+            b.className = cls.replace(/^\s+|\s+$/g, "");
+        }
+    }
+    function saveTheme(id) {
+        try { localStorage.setItem(THEME_KEY, id); } catch (e) {}
+        applyTheme(id);
+    }
+    var savedTheme = "default";
+    try {
+        var storedTheme = localStorage.getItem(THEME_KEY);
+        if (storedTheme && validTheme(storedTheme)) { savedTheme = storedTheme; }
+    } catch (e) {}
+    applyTheme(savedTheme);
+    var j;
+    for (j = 0; j < themeBtns.length; j++) {
+        themeBtns[j].onclick = (function (id) {
+            return function () { saveTheme(id); };
+        })(themeBtns[j].getAttribute("data-theme"));
+    }
+
+    /* language buttons + saved language (default ar) */
+    var savedLang = "ar";
+    try {
+        var storedLang = localStorage.getItem(LANG_KEY);
+        if (storedLang && validLang(storedLang)) { savedLang = storedLang; }
+    } catch (e) {}
+    var langBtns = document.querySelectorAll(".lang-btn");
+    for (j = 0; j < langBtns.length; j++) {
+        langBtns[j].onclick = (function (id) {
+            return function () { applyLang(id); };
+        })(langBtns[j].getAttribute("data-lang"));
+    }
+
+    /* ---------- firmware detection (7.00 - 8.52) ---------- */
+    var SUPPORTED = { 700: 1, 701: 1, 702: 1, 750: 1, 751: 1, 755: 1, 800: 1, 801: 1, 803: 1, 850: 1, 852: 1 };
+    var key = null;
+    var fwnum = null;
+    var match = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+    if (match) {
+        var minor = parseInt(match[2], 16);
+        var minorString = minor.toString(16);
+        if (minorString.length < 2) { minorString = "0" + minorString; }
+        key = match[1] + "." + minorString;
+        fwnum = parseInt(match[1], 10) * 100 + parseInt(minorString, 10);
+    }
+    var supported = fwnum !== null && SUPPORTED[fwnum] === 1;
+
+    function renderDet() {
+        detEl.innerHTML = t("detFirmware") + " <b>" + (key || "unknown") + "</b>"
+            + " &middot; <b>" + (supported ? t("detSupported") : t("detUnsupported")) + "</b>";
+    }
+
+    function queryValue(name) {
+        var m = new RegExp("[?&]" + name + "=([^&]*)").exec(location.search);
+        if (!m) { return null; }
+        try { return decodeURIComponent(m[1]); } catch (error) { return null; }
+    }
+    function sessionGet(name) {
+        try { return sessionStorage.getItem(name); } catch (error) { return null; }
+    }
+    function sessionSet(name, value) {
+        try {
+            sessionStorage.setItem(name, String(value));
+            return sessionStorage.getItem(name) === String(value);
+        } catch (error) { return false; }
+    }
+    function sessionRemove(name) {
+        try { sessionStorage.removeItem(name); } catch (error) {}
+    }
+
+    var forced = queryValue("force") === "1";
+    var launched = false;
+    var cacheFinished = false;
+    var cacheWatchdog = null;
+    var cacheReloadKey = "rikehost-700-cache-reload";
+
+    /* apply saved language now that helpers exist (also renders det) */
+    applyLang(savedLang);
+
+    function waitForTap(messageKey, action) {
+        setState(messageKey, "warn");
+        var fired = false;
+        function cleanup() {
+            window.removeEventListener("click", click, false);
+            window.removeEventListener("keydown", keydown, false);
+        }
+        function fire() {
+            if (fired) { return; }
+            fired = true;
+            cleanup();
+            action();
+        }
+        function click() { fire(); }
+        function keydown(event) {
+            var code = event.which || event.keyCode || 0;
+            var keyName = event.key || event.keyIdentifier || "";
+            if (code === 13 || code === 32 || keyName === "Enter" ||
+                keyName === " " || keyName === "Spacebar") {
+                event.preventDefault();
+                fire();
+            }
+        }
+        window.addEventListener("click", click, false);
+        window.addEventListener("keydown", keydown, false);
+    }
+
+    function go() {
+        if (launched) { return; }
+        launched = true;
+        chainLaunched = true;
+        setState("stateLoading", "");
+        var script = document.createElement("script");
+        script.type = "module";
+        script.src = "alert.js";
+        script.onerror = function () {
+            setState("stateLoadError", "bad");
+        };
+        document.head.appendChild(script);
+    }
+
+    if (!supported && !forced) {
+        setState("stateUnsupported", "bad");
+        setCache("cacheFailedShort", false);
+        return;
+    }
+
+    function finishCache() {
+        if (cacheFinished) { return false; }
+        cacheFinished = true;
+        if (cacheWatchdog !== null) {
+            clearTimeout(cacheWatchdog);
+            cacheWatchdog = null;
+        }
+        return true;
+    }
+
+    function reloadWithFreshCache(swap) {
+        if (!finishCache()) { return; }
+        if (swap) {
+            try { applicationCache.swapCache(); } catch (error) {}
+        }
+        if (sessionGet(cacheReloadKey) === "yes") {
+            sessionRemove(cacheReloadKey);
+            go();
+            return;
+        }
+        sessionSet(cacheReloadKey, "yes");
+        setCache("cacheReloading", true);
+        setTimeout(function () { location.reload(); }, 750);
+    }
+
+    var ac = window.applicationCache;
+    if (!ac || !document.documentElement.hasAttribute("manifest")) {
+        setCache("cacheUnavailable", false);
+        go();
+        return;
+    }
+
+    ac.addEventListener("downloading", function () {
+        setCache("cacheDownloading", false);
+    }, false);
+    ac.addEventListener("progress", function (event) {
+        if (event && event.total > 0) {
+            setCache("cacheProgress", false, Math.round(event.loaded / event.total * 100));
+        }
+    }, false);
+    ac.addEventListener("cached", function () {
+        reloadWithFreshCache(false);
+    }, false);
+    ac.addEventListener("updateready", function () {
+        reloadWithFreshCache(true);
+    }, false);
+    ac.addEventListener("noupdate", function () {
+        if (!finishCache()) { return; }
+        sessionRemove(cacheReloadKey);
+        setCache("cacheReady", true);
+        go();
+    }, false);
+    ac.addEventListener("error", function () {
+        if (!finishCache()) { return; }
+        sessionRemove(cacheReloadKey);
+        setCache("cacheFailedShort", false);
+        waitForTap("stateCacheFail", go);
+    }, false);
+    ac.addEventListener("obsolete", function () {
+        if (!finishCache()) { return; }
+        sessionRemove(cacheReloadKey);
+        setCache("cacheObsoleteShort", false);
+        setState("stateCacheObsolete", "bad");
+    }, false);
+
+    if (!navigator.onLine) {
+        finishCache();
+        setCache("cacheOffline", true);
+        go();
+    } else if (ac.status === ac.UPDATEREADY) {
+        reloadWithFreshCache(true);
+    } else if (ac.status === ac.CHECKING || ac.status === ac.DOWNLOADING ||
+               ac.status === ac.UNCACHED) {
+        setCache("cacheWaiting", false);
+        cacheWatchdog = setTimeout(function () {
+            if (!finishCache()) { return; }
+            setCache("cacheTimeoutShort", false);
+            waitForTap("stateCacheTimeout", go);
+        }, 60000);
+    } else {
+        setCache("cacheChecking", false);
+        try { ac.update(); } catch (error) {}
+        cacheWatchdog = setTimeout(function () {
+            if (!finishCache()) { return; }
+            sessionRemove(cacheReloadKey);
+            setCache("cacheReady", true);
+            go();
+        }, 5000);
+    }
+}());
+</script>
+
+</body>
+</html>

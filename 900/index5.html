@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIKÉ // PS4 9.00-9.60 HOST / 2.4B18.12</title>
+    <style>
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; }
+        body {
+            background: #0b0e14;
+            color: #e8eaf0;
+            font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 17px;
+            line-height: 1.5;
+        }
+        a { color: #4da3ff; }
+        .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 20px; }
+
+        /* Header */
+        .header { border-bottom: 2px solid #0070d1; padding-bottom: 18px; }
+        .header h1 { font-size: 42px; font-weight: 800; letter-spacing: 1px; margin: 0; color: #ffffff; }
+        .header h1 span { color: #0070d1; }
+        .header .tagline { color: #9aa3b2; font-size: 18px; margin: 6px 0 0; }
+        .header .author { color: #c6ccd8; font-size: 15px; margin: 10px 0 0; }
+        .header .author a { color: #4da3ff; text-decoration: none; font-weight: 700; }
+        .header .author a:hover { text-decoration: underline; }
+
+        /* Section titles */
+        h2 { font-size: 22px; margin: 28px 0 14px; color: #ffffff; }
+        h2 span { color: #0070d1; }
+        .note { color: #9aa3b2; font-size: 15px; }
+
+        /* Status lines */
+        .status-list { list-style: none; margin: 14px 0 0; padding: 0; }
+        .status-list li { color: #c6ccd8; font-size: 15px; margin: 6px 0; }
+        .status-list .ok { color: #3fce6d; font-weight: 700; margin-right: 8px; }
+        .fw-display { border-left: 2px solid #0070d1; color: #e8eaf0; display: inline-block; font-size: 15px; margin-top: 12px; padding: 5px 10px; }
+
+        /* Status */
+        .status {
+            background: #141a26;
+            border: 1px solid #232c3d;
+            border-top: 4px solid #0070d1;
+            border-radius: 8px;
+            margin-top: 20px;
+            padding: 18px 16px;
+        }
+        /* loader.js toggles these two classes on #notify - keep both defined */
+        .notification, .notification2 {
+            background: #0b0e14;
+            border: 1px solid #232c3d;
+            border-radius: 8px;
+            color: #e8eaf0;
+            min-height: 42px;
+            padding: 10px 14px;
+        }
+        #log { color: #e8eaf0; font-size: 16px; line-height: 1.45; }
+        #log h1 { color: #e8eaf0 !important; font-size: 16px; font-weight: 400; line-height: 1.45; margin: 0; }
+        #console { display: none !important; }
+        .jailbreak-status {
+            border-left: 2px solid #0070d1;
+            color: #4da3ff;
+            font-size: 17px;
+            margin-top: 10px;
+            padding: 4px 10px;
+        }
+        .status-meta {
+            align-items: center;
+            border-top: 1px solid #232c3d;
+            color: #9aa3b2;
+            display: flex;
+            flex-wrap: wrap;
+            font-size: 14px;
+            gap: 10px 16px;
+            margin-top: 10px;
+            padding-top: 10px;
+        }
+        .status-pass { color: #3fce6d; }
+        .status-fail { color: #ff9b9b; }
+
+        /* Controls */
+        .controls {
+            background: #141a26;
+            border: 1px solid #232c3d;
+            border-top: 4px solid #0070d1;
+            border-radius: 8px;
+            margin-top: 14px;
+            padding: 18px 16px;
+        }
+        .grid { display: grid; gap: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .grid button {
+            background: #0b0e14;
+            border: 1px solid #232c3d;
+            border-radius: 8px;
+            color: #e8eaf0;
+            cursor: pointer;
+            font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 15px;
+            min-height: 48px;
+            padding: 10px 14px;
+            text-align: left;
+        }
+        .grid button:hover, .grid button:focus {
+            background: #1a2233;
+            border-color: #0070d1;
+            color: #ffffff;
+            outline: none;
+        }
+
+        /* Footer */
+        .footer { border-top: 1px solid #232c3d; color: #9aa3b2; font-size: 15px; margin-top: 30px; padding-top: 16px; text-align: center; }
+        .footer a { color: #4da3ff; text-decoration: none; font-weight: 700; }
+        .footer a:hover { text-decoration: underline; }
+
+        /* Theme backgrounds (dark overlay keeps text readable) */
+        body.theme-realmadrid { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-realmadrid.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-barcelona { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-barcelona.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-jujutsu { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-jujutsu.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-naruto { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-naruto.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-onepiece { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-onepiece.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-dragonball { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-dragonball.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-aot { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-aot.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-sololeveling { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-sololeveling.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-hunter { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-hunter.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-hisoka { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-hisoka.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-got { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-got.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+
+        @media (max-width: 820px) {
+            .header h1 { font-size: 34px; }
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 430px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+    <script>
+        if (window.applicationCache.status == '0') {
+            window.location.replace("cache5.html");
+        }
+    </script>
+    <script defer src="payloads.js"></script>
+    <script defer src="loader5.js"></script>
+    <script type="module" src="alert5.js"></script>
+</head>
+
+<body onload="if (window.ps4FirmwareSupported) load_exploit();">
+    <div class="wrap">
+        <div class="header">
+            <h1>RIK<span>É</span> // PS4 HOSTS</h1>
+            <p class="tagline">PSFree 9.00 – 9.60 host — online and offline Lapse auto GoldHEN.</p>
+            <p class="author">Author: Riké // Telegram: <a href="https://t.me/rsalamouu">@Rsalamouu</a></p>
+        </div>
+
+        <h2>PSFree <span>9.00 – 9.60</span> host</h2>
+        <p class="note">The exploit runs automatically when this page loads. GoldHEN v2.4b18.12 is staged for your console.</p>
+        <ul class="status-list">
+            <li><span class="ok">&#10003;</span> PSFree 1.7 chain ready</li>
+            <li><span class="ok">&#10003;</span> GoldHEN v2.4b18.12 staged</li>
+            <li><span class="ok">&#10003;</span> Offline cache ready</li>
+        </ul>
+        <p class="fw-display">Firmware: <span id="PS4fw"></span></p>
+
+        <div class="status">
+            <div id="notify" class="notification"><div id="log"></div></div>
+            <pre id="console" style="display:none" aria-hidden="true"></pre>
+            <div class="jailbreak-status" id="msgs2">Ready to Jailbreak</div>
+            <div class="status-meta">
+                <span class="status-pass">Successful attempts: <span id="passCounter">0</span></span>
+                <span class="status-fail">Unsuccessful attempts: <span id="failCounter">0</span></span>
+            </div>
+        </div>
+
+        <h2><span>Payloads</span></h2>
+        <div class="controls">
+            <div class="grid">
+                <button onclick="load_PSFreeFix()" onMouseOver="document.getElementById('msgs2').innerHTML='PSFree Fix - Fixes PS4 PSFree exploit issues'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">PSFree Fix</button>
+                <button onclick="load_ftp()" onMouseOver="document.getElementById('msgs2').innerHTML='FTP Server - Start FTP server for file access'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">FTP Server</button>
+                <button onclick="load_ps4debug()" onMouseOver="document.getElementById('msgs2').innerHTML='PS4Debug - Enable debugging features'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">PS4Debug</button>
+                <button onclick="load_app2usb()" onMouseOver="document.getElementById('msgs2').innerHTML='App2USB - Transfer applications to USB storage'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">App2USB</button>
+                <button onclick="load_backup()" onMouseOver="document.getElementById('msgs2').innerHTML='Backup - Backup system data to USB'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">Backup</button>
+                <button onclick="load_restore()" onMouseOver="document.getElementById('msgs2').innerHTML='Restore - Restore system data from USB'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">Restore</button>
+                <button onclick="load_disable_updates()" onMouseOver="document.getElementById('msgs2').innerHTML='Disable Updates - Block system updates'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">Disable Updates</button>
+                <button onclick="load_enable_updates()" onMouseOver="document.getElementById('msgs2').innerHTML='Enable Updates - Allow system updates'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">Enable Updates</button>
+                <button onclick="load_appcache_install()" onMouseOver="document.getElementById('msgs2').innerHTML='AppCache Install - Install application cache'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">AppCache Install</button>
+                <button onclick="load_history_blocker()" onMouseOver="document.getElementById('msgs2').innerHTML='History Blocker - Block browser history tracking'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">History Blocker</button>
+                <button onclick="load_pup_decrypt()" onMouseOver="document.getElementById('msgs2').innerHTML='PUP Decrypt - Decrypt PS4 update files'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">PUP Decrypt</button>
+                <button onclick="load_rif_renamer()" onMouseOver="document.getElementById('msgs2').innerHTML='RIF Renamer - Manage license files'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">RIF Renamer</button>
+                <button onclick="load_webrte()" onMouseOver="document.getElementById('msgs2').innerHTML='WebRTE - Real-time editing features'" onmouseout="document.getElementById('msgs2').innerHTML='Ready to Jailbreak'">WebRTE</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            Author: Riké // Telegram: <a href="https://t.me/rsalamouu">@Rsalamouu</a>
+        </div>
+    </div>
+
+    <script>
+        // Firmware detection
+        UA = navigator.userAgent.substring(navigator.userAgent.indexOf("6.72 (") + 28, navigator.userAgent.indexOf(") Apple"));
+        // 9.xx
+        if (UA == "layStation 4/9.00") UA = "9.00";
+        if (UA == "layStation 4/9.03") UA = "9.03";
+        if (UA == "layStation 4/9.04") UA = "9.04";
+        if (UA == "layStation 4/9.50") UA = "9.50";
+        if (UA == "layStation 4/9.51") UA = "9.51";
+        if (UA == "layStation 4/9.60") UA = "9.60";
+        if (UA == "layStation 4/99.99") UA = "99.99";
+        var supportedFW = ["9.00", "9.03", "9.04", "9.50", "9.51", "9.60", "99.99"];
+        window.ps4FirmwareSupported = supportedFW.indexOf(UA) !== -1;
+        if (!window.ps4FirmwareSupported) alert("This Is For PS4 FW 9.xx Only!");
+        document.getElementById("PS4fw").innerHTML = "" + UA + "";
+        // Statistics initialization
+        if (localStorage.passcount == null || localStorage.passcount == undefined) localStorage.passcount = 0;
+        if (localStorage.failcount == null || localStorage.failcount == undefined) localStorage.failcount = 0;
+        // Update counters on page load
+        if (document.getElementById("passCounter")) document.getElementById("passCounter").innerHTML = localStorage.passcount;
+        if (document.getElementById("failCounter")) document.getElementById("failCounter").innerHTML = localStorage.failcount;
+    </script>
+
+    <script>
+        (function () {
+            var KEY = "rikehost_theme";
+            var THEMES = ["default", "realmadrid", "barcelona", "jujutsu", "naruto", "onepiece", "dragonball", "aot", "sololeveling", "hunter", "hisoka", "got"];
+            function validTheme(id) {
+                var i;
+                for (i = 0; i < THEMES.length; i++) {
+                    if (THEMES[i] === id) { return true; }
+                }
+                return false;
+            }
+            function applyTheme(id) {
+                var c = document.body.className;
+                var i;
+                for (i = 0; i < THEMES.length; i++) {
+                    c = (" " + c + " ").replace(" theme-" + THEMES[i] + " ", " ");
+                }
+                c = c.replace(/^\s+|\s+$/g, "");
+                if (id !== "default") {
+                    c = (c + " theme-" + id).replace(/^\s+|\s+$/g, "");
+                }
+                document.body.className = c;
+            }
+            var saved = "default";
+            try {
+                var stored = localStorage.getItem(KEY);
+                if (stored && validTheme(stored)) { saved = stored; }
+            } catch (e) {}
+            applyTheme(saved);
+        })();
+    </script>
+
+</body>
+
+</html>

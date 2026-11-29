@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" manifest="cache.manifest">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIKÉ // PS4 7.00-8.52 HOST / CACHE</title>
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <style>
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; }
+        body {
+            background: #0b0e14;
+            color: #e8eaf0;
+            font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 17px;
+            line-height: 1.5;
+        }
+        a { color: #4da3ff; }
+        .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 20px; }
+
+        /* Header */
+        .header { border-bottom: 2px solid #0070d1; padding-bottom: 18px; }
+        .header h1 { font-size: 42px; font-weight: 800; letter-spacing: 1px; margin: 0; color: #ffffff; }
+        .header h1 span { color: #0070d1; }
+        .header .tagline { color: #9aa3b2; font-size: 18px; margin: 6px 0 0; }
+        .header .author { color: #c6ccd8; font-size: 15px; margin: 10px 0 0; }
+        .header .author a { color: #4da3ff; text-decoration: none; font-weight: 700; }
+        .header .author a:hover { text-decoration: underline; }
+
+        /* Language switcher */
+        .lang-row { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: center; align-items: center; gap: 8px; margin-top: 18px; }
+        .lang-label { color: #9aa3b2; font-size: 15px; font-weight: 700; }
+        .lang-btn {
+            background: #141a26;
+            border: 1px solid #232c3d;
+            border-radius: 8px;
+            color: #e8eaf0;
+            cursor: pointer;
+            font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 15px;
+            padding: 8px 14px;
+        }
+        .lang-btn:hover, .lang-btn:focus { border-color: #0070d1; outline: none; }
+        .lang-btn.active { background: #0070d1; border-color: #0070d1; color: #ffffff; font-weight: 700; }
+
+        /* Section titles */
+        h2 { font-size: 22px; margin: 28px 0 14px; color: #ffffff; }
+        h2 span { color: #0070d1; }
+
+        .note { color: #9aa3b2; font-size: 15px; }
+        .fwline { color: #9aa3b2; font-size: 15px; margin: 0 0 14px; }
+        .fwline b { color: #ffffff; }
+
+        /* Ready list */
+        .ready { list-style: none; margin: 0 0 6px; padding: 0; }
+        .ready li { color: #c6ccd8; margin: 6px 0; }
+        .ready li::before { color: #0070d1; content: "\2022  "; font-weight: 700; }
+
+        /* Progress card */
+        .progress-container {
+            background: #141a26;
+            border: 1px solid #232c3d;
+            border-top: 4px solid #0070d1;
+            border-radius: 8px;
+            margin-top: 20px;
+            padding: 18px 16px;
+            width: 100%;
+        }
+        .progress-label { color: #ffffff; font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+        .progress-wrapper { background: #0b0e14; border: 1px solid #232c3d; border-radius: 8px; padding: 6px; }
+        .progress-bar { background: #141a26; border: 1px solid #232c3d; border-radius: 6px; height: 62px; overflow: hidden; position: relative; }
+        .progress-fill { background: #0070d1; height: 100%; width: 0; }
+        .progress-text { color: #ffffff; font-size: 20px; font-weight: 700; left: 50%; position: absolute; top: 50%; transform: translate(-50%, -50%); z-index: 3; }
+        .status-message { color: #9aa3b2; font-size: 15px; margin-top: 12px; }
+
+        /* Theme picker */
+        .theme-row { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 -5px; }
+        .theme-btn {
+            -webkit-box-flex: 1; -webkit-flex: 1 1 200px; flex: 1 1 200px;
+            background: #141a26;
+            border: 1px solid #232c3d;
+            border-radius: 8px;
+            color: #e8eaf0;
+            cursor: pointer;
+            font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 15px;
+            margin: 5px;
+            padding: 12px 14px;
+            text-align: center;
+        }
+        .theme-btn:hover, .theme-btn:focus { border-color: #0070d1; outline: none; }
+        .theme-btn.active { background: #0070d1; border-color: #0070d1; color: #ffffff; font-weight: 700; }
+
+        /* Footer */
+        .footer { border-top: 1px solid #232c3d; color: #9aa3b2; font-size: 15px; margin-top: 30px; padding-top: 16px; text-align: center; }
+        .footer a { color: #4da3ff; text-decoration: none; font-weight: 700; }
+        .footer a:hover { text-decoration: underline; }
+
+        /* Theme backgrounds (dark overlay keeps text readable) */
+        body.theme-realmadrid { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-realmadrid.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-barcelona { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-barcelona.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-jujutsu { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-jujutsu.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-naruto { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-naruto.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-onepiece { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-onepiece.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-dragonball { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-dragonball.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-aot { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-aot.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-sololeveling { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-sololeveling.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-hunter { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-hunter.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-hisoka { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-hisoka.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-got { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-got.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="header">
+            <h1>RIK<span>É</span> // PS4 HOSTS</h1>
+            <p class="tagline" data-i18n="tagline">Saving this host on your PS4 so you can use it offline.</p>
+            <p class="author">Author: Riké // Telegram: <a href="https://t.me/rsalamouu">@Rsalamouu</a></p>
+        </div>
+
+        <div class="lang-row">
+            <span class="lang-label" data-i18n="langLabel">Language</span>
+            <button class="lang-btn" data-lang="ar" type="button">العربية</button>
+            <button class="lang-btn" data-lang="en" type="button">English</button>
+            <button class="lang-btn" data-lang="fr" type="button">Français</button>
+        </div>
+
+        <h2 data-i18n="cacheTitle">Loading the <span>offline cache</span></h2>
+        <p class="fwline" data-i18n="cacheFwLine">Cache update for firmware <b>7.00 – 8.52</b>.</p>
+        <ul class="ready">
+            <li data-i18n="cacheReady1">PSFree + Lapse chain ready</li>
+            <li data-i18n="cacheReady2">Downloading host files</li>
+        </ul>
+
+        <section class="progress-container">
+            <div class="progress-label" id="progress">Loading... Please wait.</div>
+            <div class="progress-wrapper">
+                <div class="progress-bar" id="myProgress">
+                    <div class="progress-fill" id="myBar"></div>
+                    <div class="progress-text" id="progressText">0%</div>
+                </div>
+            </div>
+            <div class="status-message" data-i18n="statusInit">Initializing cache system...</div>
+        </section>
+        <p class="note" data-i18n="cacheNote">Please wait while the host files are saved for offline use. You will be taken back to the host automatically when it is done.</p>
+
+        <h2 data-i18n="themesTitle">Themes</h2>
+        <p class="note" data-i18n="themesNote">Pick a background for this page. Your choice is saved on this browser.</p>
+        <div class="theme-row">
+            <button class="theme-btn" data-theme="default" type="button">Default</button>
+            <button class="theme-btn" data-theme="realmadrid" type="button">Real Madrid</button>
+            <button class="theme-btn" data-theme="barcelona" type="button">Barcelona</button>
+            <button class="theme-btn" data-theme="jujutsu" type="button">Jujutsu Kaisen</button>
+            <button class="theme-btn" data-theme="naruto" type="button">Naruto</button>
+            <button class="theme-btn" data-theme="onepiece" type="button">One Piece</button>
+            <button class="theme-btn" data-theme="dragonball" type="button">Dragon Ball</button>
+            <button class="theme-btn" data-theme="aot" type="button">Attack on Titan</button>
+            <button class="theme-btn" data-theme="sololeveling" type="button">Solo Leveling</button>
+            <button class="theme-btn" data-theme="hunter" type="button">Hunter × Hunter (Killua)</button>
+            <button class="theme-btn" data-theme="hisoka" type="button">Hunter × Hunter (Hisoka)</button>
+            <button class="theme-btn" data-theme="got" type="button">Game of Thrones</button>
+        </div>
+
+        <div class="footer">
+            Author: Riké // Telegram: <a href="https://t.me/rsalamouu">@Rsalamouu</a>
+        </div>
+    </div>
+
+    <script>
+(function () {
+    /* ---------- i18n (ar / en / fr, default ar) ---------- */
+    var STRINGS = {
+        ar: {
+            tagline: "جارٍ حفظ هذا المضيف على جهاز PS4 الخاص بك لتتمكن من استخدامه دون اتصال.",
+            langLabel: "اللغة",
+            cacheTitle: "جارٍ تحميل <span>التخزين دون اتصال</span>",
+            cacheFwLine: "تحديث التخزين للإصدار <b>7.00 – 8.52</b>.",
+            cacheReady1: "سلسلة PSFree + Lapse جاهزة",
+            cacheReady2: "جارٍ تنزيل ملفات المضيف",
+            statusInit: "جارٍ تهيئة نظام التخزين...",
+            cacheNote: "يرجى الانتظار بينما يتم حفظ ملفات المضيف للاستخدام دون اتصال. ستتم إعادتك إلى المضيف تلقائياً عند الانتهاء.",
+            themesTitle: "السمات",
+            themesNote: "اختر خلفية لهذه الصفحة. يتم حفظ اختيارك في هذا المتصفح.",
+            progressLoading: "جارٍ التحميل... يرجى الانتظار.",
+            cacheStarted: "بدأ التخزين...",
+            cacheSuccess: "تم التخزين بنجاح.",
+            cacheUpdated: "تم تحديث التخزين بنجاح.",
+            cacheFailed: "فشل التخزين. العودة إلى المضيف الأونلاين...",
+            cacheObsolete: "التخزين قديم. امسح بيانات المتصفح وأعد فتح المضيف.",
+            cacheUnavailable: "التخزين دون اتصال غير متاح. العودة إلى المضيف..."
+        },
+        en: {
+            tagline: "Saving this host on your PS4 so you can use it offline.",
+            langLabel: "Language",
+            cacheTitle: "Loading the <span>offline cache</span>",
+            cacheFwLine: "Cache update for firmware <b>7.00 – 8.52</b>.",
+            cacheReady1: "PSFree + Lapse chain ready",
+            cacheReady2: "Downloading host files",
+            statusInit: "Initializing cache system...",
+            cacheNote: "Please wait while the host files are saved for offline use. You will be taken back to the host automatically when it is done.",
+            themesTitle: "Themes",
+            themesNote: "Pick a background for this page. Your choice is saved on this browser.",
+            progressLoading: "Loading... Please wait.",
+            cacheStarted: "Page caching started...",
+            cacheSuccess: "Page cached successfully.",
+            cacheUpdated: "Cache updated successfully.",
+            cacheFailed: "Cache failed. Returning to online host...",
+            cacheObsolete: "Cache is obsolete. Clear browser data and reopen the host.",
+            cacheUnavailable: "Application cache is unavailable. Returning to host..."
+        },
+        fr: {
+            tagline: "Enregistrement de cet hôte sur votre PS4 pour l'utiliser hors ligne.",
+            langLabel: "Langue",
+            cacheTitle: "Chargement du <span>cache hors ligne</span>",
+            cacheFwLine: "Mise à jour du cache pour le firmware <b>7.00 – 8.52</b>.",
+            cacheReady1: "Chaîne PSFree + Lapse prête",
+            cacheReady2: "Téléchargement des fichiers de l'hôte",
+            statusInit: "Initialisation du système de cache...",
+            cacheNote: "Veuillez patienter pendant l'enregistrement des fichiers de l'hôte pour une utilisation hors ligne. Vous serez ramené automatiquement vers l'hôte une fois terminé.",
+            themesTitle: "Thèmes",
+            themesNote: "Choisissez un arrière-plan pour cette page. Votre choix est enregistré dans ce navigateur.",
+            progressLoading: "Chargement... Veuillez patienter.",
+            cacheStarted: "Mise en cache de la page...",
+            cacheSuccess: "Page mise en cache avec succès.",
+            cacheUpdated: "Cache mis à jour avec succès.",
+            cacheFailed: "Échec du cache. Retour à l'hôte en ligne...",
+            cacheObsolete: "Cache obsolète. Effacez les données du navigateur et rouvrez l'hôte.",
+            cacheUnavailable: "Cache d'application indisponible. Retour à l'hôte..."
+        }
+    };
+    var LANG_KEY = "rikehost_lang";
+    var LANGS = ["ar", "en", "fr"];
+    var currentLang = "ar";
+    var progressEl = document.getElementById("progress");
+    var curProgressKey = "progressLoading";
+
+    function validLang(id) {
+        var i;
+        for (i = 0; i < LANGS.length; i++) {
+            if (LANGS[i] === id) { return true; }
+        }
+        return false;
+    }
+    function t(key) {
+        if (STRINGS[currentLang] && STRINGS[currentLang][key] !== undefined) {
+            return STRINGS[currentLang][key];
+        }
+        return STRINGS.en[key] || key;
+    }
+    function show(key) {
+        curProgressKey = key;
+        if (progressEl) { progressEl.textContent = t(key); }
+    }
+    function applyLang(lang) {
+        var i, els, el, key;
+        if (!validLang(lang)) { lang = "ar"; }
+        currentLang = lang;
+        try { document.documentElement.setAttribute("lang", lang); } catch (e) {}
+        try { document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr"); } catch (e) {}
+        els = document.querySelectorAll("[data-i18n]");
+        for (i = 0; i < els.length; i++) {
+            el = els[i];
+            key = el.getAttribute("data-i18n");
+            if (t(key) !== undefined) { el.innerHTML = t(key); }
+        }
+        show(curProgressKey);
+        var btns = document.querySelectorAll(".lang-btn");
+        for (i = 0; i < btns.length; i++) {
+            var b = btns[i];
+            var cls = (" " + b.className + " ").replace(" active ", " ");
+            if (b.getAttribute("data-lang") === lang) { cls = cls + "active "; }
+            b.className = cls.replace(/^\s+|\s+$/g, "");
+        }
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    }
+
+    /* ---------- theme system (localStorage rikehost_theme) ---------- */
+    var THEME_KEY = "rikehost_theme";
+    var THEMES = ["default", "realmadrid", "barcelona", "jujutsu", "naruto", "onepiece", "dragonball", "aot", "sololeveling", "hunter", "hisoka", "got"];
+    var themeBtns = document.querySelectorAll(".theme-btn");
+    function validTheme(id) {
+        var i;
+        for (i = 0; i < THEMES.length; i++) {
+            if (THEMES[i] === id) { return true; }
+        }
+        return false;
+    }
+    function applyTheme(id) {
+        document.body.className = (id === "default") ? "" : "theme-" + id;
+        var i, b, cls;
+        for (i = 0; i < themeBtns.length; i++) {
+            b = themeBtns[i];
+            cls = (" " + b.className + " ").replace(" active ", " ");
+            if (b.getAttribute("data-theme") === id) { cls = cls + "active "; }
+            b.className = cls.replace(/^\s+|\s+$/g, "");
+        }
+    }
+    function saveTheme(id) {
+        try { localStorage.setItem(THEME_KEY, id); } catch (e) {}
+        applyTheme(id);
+    }
+    var savedTheme = "default";
+    try {
+        var storedTheme = localStorage.getItem(THEME_KEY);
+        if (storedTheme && validTheme(storedTheme)) { savedTheme = storedTheme; }
+    } catch (e) {}
+    applyTheme(savedTheme);
+    var j;
+    for (j = 0; j < themeBtns.length; j++) {
+        themeBtns[j].onclick = (function (id) {
+            return function () { saveTheme(id); };
+        })(themeBtns[j].getAttribute("data-theme"));
+    }
+
+    var savedLang = "ar";
+    try {
+        var storedLang = localStorage.getItem(LANG_KEY);
+        if (storedLang && validLang(storedLang)) { savedLang = storedLang; }
+    } catch (e) {}
+    var langBtns = document.querySelectorAll(".lang-btn");
+    for (j = 0; j < langBtns.length; j++) {
+        langBtns[j].onclick = (function (id) {
+            return function () { applyLang(id); };
+        })(langBtns[j].getAttribute("data-lang"));
+    }
+    applyLang(savedLang);
+
+    /* ---------- AppCache progress ---------- */
+    var cache = window.applicationCache;
+    var bar = document.getElementById("myBar");
+    var progressText = document.getElementById("progressText");
+    var redirected = false;
+
+    function storageSet(value) {
+        try { localStorage.setItem("is700Cached", value ? "true" : "false"); }
+        catch (error) {}
+    }
+    function returnToHost(delay) {
+        if (redirected) { return; }
+        redirected = true;
+        setTimeout(function () { window.location.replace("index.html"); }, delay);
+    }
+
+    if (!cache || !document.documentElement.hasAttribute("manifest")) {
+        show("cacheUnavailable");
+        returnToHost(1500);
+        return;
+    }
+
+    cache.addEventListener("downloading", function () {
+        show("cacheStarted");
+        storageSet(false);
+    }, false);
+    cache.addEventListener("progress", function (event) {
+        if (!event || !(event.total > 0)) { return; }
+        var percent = Math.round(100 * event.loaded / event.total);
+        if (bar) { bar.style.width = percent + "%"; }
+        if (progressText) { progressText.textContent = percent + "%"; }
+    }, false);
+    cache.addEventListener("cached", function () {
+        show("cacheSuccess");
+        storageSet(true);
+        returnToHost(750);
+    }, false);
+    cache.addEventListener("updateready", function () {
+        try { cache.swapCache(); } catch (error) {}
+        show("cacheUpdated");
+        storageSet(true);
+        returnToHost(750);
+    }, false);
+    cache.addEventListener("noupdate", function () {
+        storageSet(true);
+        returnToHost(250);
+    }, false);
+    cache.addEventListener("error", function () {
+        storageSet(false);
+        show("cacheFailed");
+        returnToHost(1500);
+    }, false);
+    cache.addEventListener("obsolete", function () {
+        storageSet(false);
+        show("cacheObsolete");
+    }, false);
+
+    if (cache.status === cache.UPDATEREADY) {
+        try { cache.swapCache(); } catch (error) {}
+        storageSet(true);
+        returnToHost(250);
+    } else if (cache.status === cache.IDLE) {
+        try { cache.update(); } catch (error) { returnToHost(750); }
+    }
+}());
+</script>
+
+</body>
+
+</html>

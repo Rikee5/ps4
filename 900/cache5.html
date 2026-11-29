@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" manifest="PSPulse5.manifest">
+<head>
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIKÉ // PS4 9.00-9.60 HOST / CACHE / 2.4B18.12</title>
+    <script>history.replaceState(null, null, 'index5.html');</script>
+    <style>
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; }
+        body {
+            background: #0b0e14;
+            color: #e8eaf0;
+            font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 17px;
+            line-height: 1.5;
+        }
+        a { color: #4da3ff; }
+        .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 20px; }
+
+        /* Header */
+        .header { border-bottom: 2px solid #0070d1; padding-bottom: 18px; }
+        .header h1 { font-size: 42px; font-weight: 800; letter-spacing: 1px; margin: 0; color: #ffffff; }
+        .header h1 span { color: #0070d1; }
+        .header .tagline { color: #9aa3b2; font-size: 18px; margin: 6px 0 0; }
+        .header .author { color: #c6ccd8; font-size: 15px; margin: 10px 0 0; }
+        .header .author a { color: #4da3ff; text-decoration: none; font-weight: 700; }
+        .header .author a:hover { text-decoration: underline; }
+
+        /* Section titles */
+        h2 { font-size: 22px; margin: 28px 0 14px; color: #ffffff; }
+        h2 span { color: #0070d1; }
+        .note { color: #9aa3b2; font-size: 15px; }
+
+        /* Status lines */
+        .status-list { list-style: none; margin: 14px 0 0; padding: 0; }
+        .status-list li { color: #c6ccd8; font-size: 15px; margin: 6px 0; }
+        .status-list .ok { color: #3fce6d; font-weight: 700; margin-right: 8px; }
+        .status-list .busy { color: #4da3ff; font-weight: 700; margin-right: 8px; }
+
+        /* Progress */
+        .progress-container {
+            background: #141a26;
+            border: 1px solid #232c3d;
+            border-top: 4px solid #0070d1;
+            border-radius: 8px;
+            margin-top: 20px;
+            padding: 18px 16px;
+            width: 100%;
+        }
+        .progress-label { color: #4da3ff; font-size: 15px; margin-bottom: 10px; }
+        .progress-wrapper { background: #0b0e14; border: 1px solid #232c3d; border-radius: 8px; padding: 6px; }
+        .progress-bar { background: #141a26; border: 1px solid #232c3d; border-radius: 4px; height: 62px; overflow: hidden; position: relative; }
+        .progress-fill { background: #0070d1; height: 100%; width: 0; }
+        .progress-text { color: #ffffff; font-size: 20px; left: 50%; position: absolute; top: 50%; transform: translate(-50%, -50%); z-index: 3; }
+        .status-message { color: #9aa3b2; font-size: 15px; margin-top: 12px; }
+
+        /* Footer */
+        .footer { border-top: 1px solid #232c3d; color: #9aa3b2; font-size: 15px; margin-top: 30px; padding-top: 16px; text-align: center; }
+        .footer a { color: #4da3ff; text-decoration: none; font-weight: 700; }
+        .footer a:hover { text-decoration: underline; }
+
+        /* Theme backgrounds (dark overlay keeps text readable) */
+        body.theme-realmadrid { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-realmadrid.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-barcelona { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-barcelona.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-jujutsu { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-jujutsu.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-naruto { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-naruto.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-onepiece { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-onepiece.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-dragonball { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-dragonball.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-aot { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-aot.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-sololeveling { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-sololeveling.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-hunter { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-hunter.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-hisoka { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-hisoka.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-got { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-got.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+
+        @media (max-width: 700px) {
+            .header h1 { font-size: 34px; }
+            .progress-bar { height: 56px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="header">
+            <h1>RIK<span>É</span> // PS4 HOSTS</h1>
+            <p class="tagline">Offline cache installer for firmware 9.00 – 9.60.</p>
+            <p class="author">Author: Riké // Telegram: <a href="https://t.me/rsalamouu">@Rsalamouu</a></p>
+        </div>
+
+        <h2>Loading <span>offline cache</span></h2>
+        <p class="note">The host files are being saved on your console so the jailbreak works without internet.</p>
+        <ul class="status-list">
+            <li><span class="ok">&#10003;</span> PSFree 1.7 chain ready</li>
+            <li><span class="busy">&#8230;</span> Downloading host files</li>
+        </ul>
+
+        <section class="progress-container">
+            <div class="progress-label" id="progress">Loading.. Please Wait !!!</div>
+            <div class="progress-wrapper"><div class="progress-bar" id="myProgress"><div class="progress-fill" id="myBar"></div><div class="progress-text" id="progressText">0%</div></div></div>
+            <div class="status-message" id="cacheStatus">Initializing cache system...</div>
+        </section>
+
+        <div class="footer">
+            Author: Riké // Telegram: <a href="https://t.me/rsalamouu">@Rsalamouu</a>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var appCache = window.applicationCache;
+            var progressLabel = document.getElementById('progress');
+            var progressBar = document.getElementById('myBar');
+            var progressText = document.getElementById('progressText');
+            var cacheStatus = document.getElementById('cacheStatus');
+            var redirectPending = false;
+
+            function setCached(value) {
+                try { localStorage.is900StableCached = value ? 'true' : 'false'; } catch (e) {}
+            }
+            function setProgress(value) {
+                var progress = Math.max(0, Math.min(100, value));
+                progressBar.style.width = progress + '%';
+                progressText.innerHTML = progress + '%';
+            }
+            function openHost(message) {
+                if (redirectPending) return;
+                redirectPending = true;
+                setCached(true);
+                setProgress(100);
+                progressLabel.innerHTML = message;
+                cacheStatus.innerHTML = 'Opening the cached host...';
+                setTimeout(function () { window.location.replace('index5.html'); }, 1200);
+            }
+            if (!appCache) {
+                progressLabel.innerHTML = 'Offline cache is not supported by this browser.';
+                cacheStatus.innerHTML = 'Open this page in the PS4 browser.';
+                return;
+            }
+            if (appCache.status === appCache.DOWNLOADING) setCached(false);
+            appCache.ondownloading = function () {
+                setCached(false);
+                progressLabel.innerHTML = 'Page Caching Started!!';
+                cacheStatus.innerHTML = 'Downloading host files. Do not close the browser.';
+            };
+            appCache.onprogress = function (event) {
+                if (event.lengthComputable && event.total > 0) setProgress(Math.round(100 * event.loaded / event.total));
+                else cacheStatus.innerHTML = 'Downloading host files...';
+            };
+            appCache.oncached = function () { openHost('Page Cached Successfully!!!'); };
+            appCache.onupdateready = function () {
+                try { appCache.swapCache(); } catch (e) {}
+                openHost('Cache Updated Successfully!!!');
+            };
+            appCache.onnoupdate = function () { openHost('Offline Cache Ready'); };
+            appCache.onerror = function () {
+                setCached(false);
+                progressLabel.innerHTML = 'Offline cache failed.';
+                cacheStatus.innerHTML = 'Stay online, clear browser data, and reload this page.';
+            };
+            appCache.onobsolete = appCache.onerror;
+        }());
+    </script>
+
+    <script>
+        (function () {
+            var KEY = "rikehost_theme";
+            var THEMES = ["default", "realmadrid", "barcelona", "jujutsu", "naruto", "onepiece", "dragonball", "aot", "sololeveling", "hunter", "hisoka", "got"];
+            function validTheme(id) {
+                var i;
+                for (i = 0; i < THEMES.length; i++) {
+                    if (THEMES[i] === id) { return true; }
+                }
+                return false;
+            }
+            function applyTheme(id) {
+                var c = document.body.className;
+                var i;
+                for (i = 0; i < THEMES.length; i++) {
+                    c = (" " + c + " ").replace(" theme-" + THEMES[i] + " ", " ");
+                }
+                c = c.replace(/^\s+|\s+$/g, "");
+                if (id !== "default") {
+                    c = (c + " theme-" + id).replace(/^\s+|\s+$/g, "");
+                }
+                document.body.className = c;
+            }
+            var saved = "default";
+            try {
+                var stored = localStorage.getItem(KEY);
+                if (stored && validTheme(stored)) { saved = stored; }
+            } catch (e) {}
+            applyTheme(saved);
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" manifest="navigation.manifest">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>RIKÉ // PS4 HOSTS</title>
+    <style>
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; }
+        body {
+            background: #0b0e14;
+            color: #e8eaf0;
+            font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 17px;
+            line-height: 1.5;
+        }
+        a { color: #4da3ff; }
+        .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 20px; }
+
+        /* Header */
+        .header { border-bottom: 2px solid #0070d1; padding-bottom: 18px; }
+        .header h1 { font-size: 42px; font-weight: 800; letter-spacing: 1px; margin: 0; color: #ffffff; }
+        .header h1 span { color: #0070d1; }
+        .header .tagline { color: #9aa3b2; font-size: 18px; margin: 6px 0 0; }
+        .header .author { color: #c6ccd8; font-size: 15px; margin: 10px 0 0; }
+        .header .author a { color: #4da3ff; text-decoration: none; font-weight: 700; }
+        .header .author a:hover { text-decoration: underline; }
+
+        /* Section titles */
+        h2 { font-size: 22px; margin: 28px 0 14px; color: #ffffff; }
+        h2 span { color: #0070d1; }
+
+        /* Firmware cards */
+        .cards { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 -8px; }
+        .card {
+            display: block;
+            -webkit-box-flex: 1; -webkit-flex: 1 1 200px; flex: 1 1 200px;
+            background: #141a26;
+            border: 1px solid #232c3d;
+            border-top: 4px solid #0070d1;
+            border-radius: 8px;
+            color: #e8eaf0;
+            margin: 8px;
+            padding: 18px 16px;
+            text-decoration: none;
+        }
+        .card:hover, .card:focus { background: #1a2233; border-color: #0070d1; outline: none; }
+        .card .fw { display: block; font-size: 26px; font-weight: 800; color: #ffffff; }
+        .card .flow { display: block; font-size: 16px; color: #4da3ff; font-weight: 700; margin-top: 8px; }
+        .card .hen { display: block; font-size: 14px; color: #9aa3b2; margin-top: 6px; }
+        .card .go { display: block; font-size: 14px; color: #0070d1; font-weight: 700; margin-top: 12px; }
+
+        /* How to use */
+        .howto { background: #141a26; border: 1px solid #232c3d; border-radius: 8px; padding: 6px 20px 10px; }
+        .howto ol { margin: 10px 0; padding-left: 22px; }
+        .howto li { margin: 8px 0; }
+        .howto b { color: #ffffff; }
+        .note { color: #9aa3b2; font-size: 15px; }
+
+        /* DNS values */
+        .dns-values { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; gap: 12px; margin: 14px 0 6px; }
+        .dns-value { background: #0b0e14; border: 1px solid #0070d1; border-radius: 8px; -webkit-box-flex: 1; -webkit-flex: 1 1 200px; flex: 1 1 200px; padding: 12px 16px; }
+        .dns-value .label { display: block; font-size: 14px; color: #9aa3b2; }
+        .dns-value .ip { display: block; font-size: 24px; font-weight: 800; color: #ffffff; font-family: monospace; }
+
+        /* Footer */
+        .footer { border-top: 1px solid #232c3d; color: #9aa3b2; font-size: 15px; margin-top: 30px; padding-top: 16px; text-align: center; }
+        .footer a { color: #4da3ff; text-decoration: none; font-weight: 700; }
+        .footer a:hover { text-decoration: underline; }
+
+        /* Themes */
+        .theme-row { margin: 0 -5px; }
+        .theme-btn {
+            background: #141a26;
+            border: 1px solid #232c3d;
+            border-radius: 20px;
+            color: #e8eaf0;
+            cursor: pointer;
+            display: inline-block;
+            font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 14px;
+            margin: 5px;
+            padding: 8px 16px;
+        }
+        .theme-btn:hover, .theme-btn:focus { border-color: #0070d1; outline: none; }
+        .theme-btn.active { background: #0070d1; border-color: #0070d1; color: #ffffff; font-weight: 700; }
+
+        /* Language switcher */
+        .lang-row { margin: 14px 0 0; }
+        .lang-btn {
+            background: #141a26;
+            border: 1px solid #232c3d;
+            border-radius: 20px;
+            color: #e8eaf0;
+            cursor: pointer;
+            display: inline-block;
+            font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 14px;
+            margin: 5px;
+            padding: 8px 16px;
+        }
+        .lang-btn:hover, .lang-btn:focus { border-color: #0070d1; outline: none; }
+        .lang-btn.active { background: #0070d1; border-color: #0070d1; color: #ffffff; font-weight: 700; }
+
+        /* Theme backgrounds (dark overlay keeps text readable) */
+        body.theme-realmadrid { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("theme-realmadrid.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-barcelona { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("theme-barcelona.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-jujutsu { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("theme-jujutsu.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-naruto { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("theme-naruto.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-onepiece { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("theme-onepiece.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-dragonball { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("theme-dragonball.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-aot { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("theme-aot.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-sololeveling { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("theme-sololeveling.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-hunter { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("theme-hunter.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-hisoka { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("theme-hisoka.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-got { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("theme-got.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="header">
+            <h1>RIK<span>É</span> // PS4 HOSTS</h1>
+            <p class="tagline" data-i18n="tagline">مضيف جيلبريك لجهاز PS4 مع GoldHEN — اختر إصدار البرنامج الثابت وانطلق.</p>
+            <p class="author">Author: Riké // Telegram: <a href="https://t.me/rsalamouu">@Rsalamouu</a></p>
+        </div>
+
+        <div class="lang-row">
+            <button class="lang-btn" data-lang="ar" type="button">العربية</button>
+            <button class="lang-btn" data-lang="en" type="button">English</button>
+            <button class="lang-btn" data-lang="fr" type="button">Français</button>
+        </div>
+
+        <h2 data-i18n-html="fwHeading">اختر <span>إصدار البرنامج الثابت</span></h2>
+        <p class="note" data-i18n="fwNote">اختر المضيف المطابق لإصدار البرنامج الثابت المثبّت على جهاز PlayStation 4 الخاص بك.</p>
+
+        <div class="cards">
+            <a class="card" href="505/index.html">
+                <span class="fw">5.05</span>
+                <span class="flow" data-i18n="flow505">WebKit Exploit</span>
+                <span class="hen" data-i18n="hen">GoldHEN الأحدث v2.4b18.14 / المستقر v2.4b18.12</span>
+                <span class="go" data-i18n="go">اختر &#8592;</span>
+            </a>
+            <a class="card" href="672/index.html">
+                <span class="fw">6.72</span>
+                <span class="flow" data-i18n="flow672">WebKit Exploit</span>
+                <span class="hen" data-i18n="henSingle">GoldHEN v2.4b18.14</span>
+                <span class="go" data-i18n="go">اختر &#8592;</span>
+            </a>
+            <a class="card" href="700/index.html">
+                <span class="fw">7.00 – 8.52</span>
+                <span class="flow" data-i18n="flow700">PSFree + Lapse</span>
+                <span class="hen" data-i18n="henSingle">GoldHEN v2.4b18.14</span>
+                <span class="go" data-i18n="go">اختر &#8592;</span>
+            </a>
+            <a class="card" href="900/version-selector.html">
+                <span class="fw">9.00 – 9.60</span>
+                <span class="flow" data-i18n="flow1">PSFree + Lapse</span>
+                <span class="hen" data-i18n="hen">GoldHEN الأحدث v2.4b18.14 / المستقر v2.4b18.12</span>
+                <span class="go" data-i18n="go">اختر &#8592;</span>
+            </a>
+            <a class="card" href="css/version-selector.html">
+                <span class="fw">9.00 – 11.02</span>
+                <span class="flow" data-i18n="flow2">CSSFontFace UAF + Lapse</span>
+                <span class="hen" data-i18n="hen">GoldHEN الأحدث v2.4b18.14 / المستقر v2.4b18.12</span>
+                <span class="go" data-i18n="go">اختر &#8592;</span>
+            </a>
+            <a class="card" href="1300/index.html">
+                <span class="fw">11.00 – 13.00</span>
+                <span class="flow" data-i18n="flow3">SlopKit WebKit</span>
+                <span class="hen" data-i18n="hen">GoldHEN الأحدث v2.4b18.14 / المستقر v2.4b18.12</span>
+                <span class="go" data-i18n="go">اختر &#8592;</span>
+            </a>
+            <a class="card" href="1352/index.html">
+                <span class="fw">13.02 – 13.52</span>
+                <span class="flow" data-i18n="flow4">SlopKit WebKit</span>
+                <span class="hen" data-i18n="hen">GoldHEN الأحدث v2.4b18.14 / المستقر v2.4b18.12</span>
+                <span class="go" data-i18n="go">اختر &#8592;</span>
+            </a>
+            <a class="card" href="1402/index.html">
+                <span class="fw">14.00 – 14.02</span>
+                <span class="flow" data-i18n="flow5">SlopKit WebKit</span>
+                <span class="hen" data-i18n="hen">GoldHEN الأحدث v2.4b18.14 / المستقر v2.4b18.12</span>
+                <span class="go" data-i18n="go">اختر &#8592;</span>
+            </a>
+        </div>
+
+        <h2 data-i18n-html="howtoHeading">كيفية <span>الاستخدام</span></h2>
+        <div class="howto">
+            <ol>
+                <li data-i18n-html="step1"><b>تحقّق من إصدار البرنامج الثابت</b> على جهاز PS4: الإعدادات &gt; النظام &gt; معلومات النظام.</li>
+                <li data-i18n-html="step2"><b>افتح هذه الصفحة</b> في متصفح PS4 واختر البطاقة المطابقة لإصدار البرنامج الثابت الخاص بك بدقة.</li>
+                <li data-i18n-html="step3"><b>اتّبع الخطوات الظاهرة على الشاشة</b> — سيقوم المضيف بتشغيل الثغرة وتحميل GoldHEN.</li>
+                <li data-i18n-html="step4"><b>بعد النجاح</b>، يصبح GoldHEN مفعّلًا. استخدم وضع الراحة (ولا تُطفئ الجهاز تمامًا) للحفاظ عليه.</li>
+            </ol>
+            <p class="note" data-i18n="howtoNote">استخدم دائمًا المضيف المطابق لإصدار البرنامج الثابت الخاص بك بدقة. إعادة فتح المضيف بعد جيلبريك ناجح آمنة — فهو يكتشف GoldHEN ويتخطى الثغرة.</p>
+        </div>
+
+        <h2 data-i18n-html="dnsHeading">إعدادات <span>DNS</span> — حجب التحديثات</h2>
+        <div class="howto">
+            <p class="note" data-i18n="dnsWhy">هذا الـ DNS يحجب خوادم تحديثات سوني، باش جهاز PS4 ما يتحدّثش بالغلط وتفقد الجيلبريك. بدّلو مرة واحدة ويبقى.</p>
+            <div class="dns-values">
+                <div class="dns-value">
+                    <span class="label" data-i18n="dnsPrimary">الأساسي (Primary)</span>
+                    <span class="ip">62.210.38.117</span>
+                </div>
+                <div class="dns-value">
+                    <span class="label" data-i18n="dnsSecondary">الثانوي (Secondary)</span>
+                    <span class="ip">0.0.0.0</span>
+                </div>
+            </div>
+            <ol>
+                <li data-i18n-html="dnsStep1"><b>الإعدادات &gt; الشبكة &gt; إعداد اتصال بالإنترنت</b> — اختر Wi-Fi أو كابل LAN.</li>
+                <li data-i18n-html="dnsStep2"><b>اختر «مخصص» (Custom)</b> — عنوان IP: تلقائي، واسم مضيف DHCP: لا تحدّد.</li>
+                <li data-i18n-html="dnsStep3"><b>إعدادات DNS: يدوي (Manual)</b> — اكتب القيمتين اللي فوق.</li>
+                <li data-i18n-html="dnsStep4"><b>MTU: تلقائي، وخادم الوكيل: لا تستخدم</b> — ثم أكمل الإعداد.</li>
+                <li data-i18n-html="dnsStep5"><b>اضغط دائرة (O)</b> لتخطّي اختبار الاتصال إذا طلب منك — موش لازم ينجح الاختبار.</li>
+            </ol>
+            <p class="note" data-i18n="dnsNote">إذا كان عندك تحديث نظام محمّل أصلًا في الجهاز، احذفه أولًا من الإعدادات &gt; النظام &gt; تحديث برنامج النظام.</p>
+        </div>
+
+        <h2 data-i18n-html="themesHeading"><span>السمات</span></h2>
+        <p class="note" data-i18n="themesNote">اختر خلفية لهذه الصفحة. يتم حفظ اختيارك في هذا المتصفح.</p>
+        <div class="theme-row">
+            <button class="theme-btn" data-theme="default" type="button">Default</button>
+            <button class="theme-btn" data-theme="realmadrid" type="button">Real Madrid</button>
+            <button class="theme-btn" data-theme="barcelona" type="button">Barcelona</button>
+            <button class="theme-btn" data-theme="jujutsu" type="button">Jujutsu Kaisen</button>
+            <button class="theme-btn" data-theme="naruto" type="button">Naruto</button>
+            <button class="theme-btn" data-theme="onepiece" type="button">One Piece</button>
+            <button class="theme-btn" data-theme="dragonball" type="button">Dragon Ball</button>
+            <button class="theme-btn" data-theme="aot" type="button">Attack on Titan</button>
+            <button class="theme-btn" data-theme="sololeveling" type="button">Solo Leveling</button>
+            <button class="theme-btn" data-theme="hunter" type="button">Hunter × Hunter (Killua)</button>
+            <button class="theme-btn" data-theme="hisoka" type="button">Hunter × Hunter (Hisoka)</button>
+            <button class="theme-btn" data-theme="got" type="button">Game of Thrones</button>
+        </div>
+
+        <div class="footer">
+            Author: Riké // Telegram: <a href="https://t.me/rsalamouu">@Rsalamouu</a>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var KEY = "rikehost_theme";
+            var THEMES = ["default", "realmadrid", "barcelona", "jujutsu", "naruto", "onepiece", "dragonball", "aot", "sololeveling", "hunter", "hisoka", "got"];
+            var btns = document.querySelectorAll(".theme-btn");
+            function validTheme(id) {
+                var i;
+                for (i = 0; i < THEMES.length; i++) {
+                    if (THEMES[i] === id) { return true; }
+                }
+                return false;
+            }
+            function applyTheme(id) {
+                document.body.className = (id === "default") ? "" : "theme-" + id;
+                var i, b, cls;
+                for (i = 0; i < btns.length; i++) {
+                    b = btns[i];
+                    cls = (" " + b.className + " ").replace(" active ", " ");
+                    if (b.getAttribute("data-theme") === id) { cls = cls + "active "; }
+                    b.className = cls.replace(/^\s+|\s+$/g, "");
+                }
+            }
+            function saveTheme(id) {
+                try { localStorage.setItem(KEY, id); } catch (e) {}
+                applyTheme(id);
+            }
+            var saved = "default";
+            try {
+                var stored = localStorage.getItem(KEY);
+                if (stored && validTheme(stored)) { saved = stored; }
+            } catch (e) {}
+            applyTheme(saved);
+            var j;
+            for (j = 0; j < btns.length; j++) {
+                btns[j].onclick = (function (id) {
+                    return function () { saveTheme(id); };
+                })(btns[j].getAttribute("data-theme"));
+            }
+        })();
+    </script>
+    <script>
+        (function () {
+            var KEY = "rikehost_lang";
+            var LANGS = ["ar", "en", "fr"];
+            var STRINGS = {
+                "ar": {
+                    "tagline": "مضيف جيلبريك لجهاز PS4 مع GoldHEN — اختر إصدار البرنامج الثابت وانطلق.",
+                    "fwHeading": "اختر <span>إصدار البرنامج الثابت</span>",
+                    "fwNote": "اختر المضيف المطابق لإصدار البرنامج الثابت المثبّت على جهاز PlayStation 4 الخاص بك.",
+                    "flow1": "PSFree + Lapse",
+                    "flow2": "CSSFontFace UAF + Lapse",
+                    "flow3": "SlopKit WebKit",
+                    "flow4": "SlopKit WebKit",
+                    "flow5": "SlopKit WebKit",
+                    "flow505": "WebKit Exploit",
+                    "flow672": "WebKit Exploit",
+                    "flow700": "PSFree + Lapse",
+                    "hen": "GoldHEN الأحدث v2.4b18.14 / المستقر v2.4b18.12",
+                    "henSingle": "GoldHEN v2.4b18.14",
+                    "go": "اختر ←",
+                    "howtoHeading": "كيفية <span>الاستخدام</span>",
+                    "step1": "<b>تحقّق من إصدار البرنامج الثابت</b> على جهاز PS4: الإعدادات &gt; النظام &gt; معلومات النظام.",
+                    "step2": "<b>افتح هذه الصفحة</b> في متصفح PS4 واختر البطاقة المطابقة لإصدار البرنامج الثابت الخاص بك بدقة.",
+                    "step3": "<b>اتّبع الخطوات الظاهرة على الشاشة</b> — سيقوم المضيف بتشغيل الثغرة وتحميل GoldHEN.",
+                    "step4": "<b>بعد النجاح</b>، يصبح GoldHEN مفعّلًا. استخدم وضع الراحة (ولا تُطفئ الجهاز تمامًا) للحفاظ عليه.",
+                    "howtoNote": "استخدم دائمًا المضيف المطابق لإصدار البرنامج الثابت الخاص بك بدقة. إعادة فتح المضيف بعد جيلبريك ناجح آمنة — فهو يكتشف GoldHEN ويتخطى الثغرة.",
+                    "themesHeading": "<span>السمات</span>",
+                    "themesNote": "اختر خلفية لهذه الصفحة. يتم حفظ اختيارك في هذا المتصفح.",
+                    "dnsHeading": "إعدادات <span>DNS</span> — حجب التحديثات",
+                    "dnsWhy": "هذا الـ DNS يحجب خوادم تحديثات سوني، باش جهاز PS4 ما يتحدّثش بالغلط وتفقد الجيلبريك. بدّلو مرة واحدة ويبقى.",
+                    "dnsPrimary": "الأساسي (Primary)",
+                    "dnsSecondary": "الثانوي (Secondary)",
+                    "dnsStep1": "<b>الإعدادات &gt; الشبكة &gt; إعداد اتصال بالإنترنت</b> — اختر Wi-Fi أو كابل LAN.",
+                    "dnsStep2": "<b>اختر «مخصص» (Custom)</b> — عنوان IP: تلقائي، واسم مضيف DHCP: لا تحدّد.",
+                    "dnsStep3": "<b>إعدادات DNS: يدوي (Manual)</b> — اكتب القيمتين اللي فوق.",
+                    "dnsStep4": "<b>MTU: تلقائي، وخادم الوكيل: لا تستخدم</b> — ثم أكمل الإعداد.",
+                    "dnsStep5": "<b>اضغط دائرة (O)</b> لتخطّي اختبار الاتصال إذا طلب منك — موش لازم ينجح الاختبار.",
+                    "dnsNote": "إذا كان عندك تحديث نظام محمّل أصلًا في الجهاز، احذفه أولًا من الإعدادات &gt; النظام &gt; تحديث برنامج النظام."
+                },
+                "en": {
+                    "tagline": "PS4 jailbreak host with GoldHEN — pick your firmware and go.",
+                    "fwHeading": "Choose your <span>firmware</span>",
+                    "fwNote": "Pick the host matching the firmware installed on your PlayStation 4.",
+                    "flow1": "PSFree + Lapse",
+                    "flow2": "CSSFontFace UAF + Lapse",
+                    "flow3": "SlopKit WebKit",
+                    "flow4": "SlopKit WebKit",
+                    "flow5": "SlopKit WebKit",
+                    "flow505": "WebKit Exploit",
+                    "flow672": "WebKit Exploit",
+                    "flow700": "PSFree + Lapse",
+                    "hen": "GoldHEN Latest v2.4b18.14 / Stable v2.4b18.12",
+                    "henSingle": "GoldHEN v2.4b18.14",
+                    "go": "Select →",
+                    "howtoHeading": "How to <span>use</span>",
+                    "step1": "<b>Check your firmware</b> on the PS4: Settings &gt; System &gt; System Information.",
+                    "step2": "<b>Open this page</b> in the PS4 browser and pick the card for your exact firmware.",
+                    "step3": "<b>Follow the on-screen steps</b> — the host runs the exploit and loads GoldHEN.",
+                    "step4": "<b>After success</b>, GoldHEN is active. Use Rest Mode (do not turn the console fully off) to keep it.",
+                    "howtoNote": "Always use the host for your exact firmware. Re-opening a host after a successful jailbreak is safe — it detects GoldHEN and skips the exploit.",
+                    "themesHeading": "<span>Themes</span>",
+                    "themesNote": "Pick a background for this page. Your choice is saved on this browser.",
+                    "dnsHeading": "<span>DNS</span> setup — block updates",
+                    "dnsWhy": "This DNS blocks Sony's update servers, so your PS4 will not update by accident and lose the jailbreak. Set it once and it stays.",
+                    "dnsPrimary": "Primary",
+                    "dnsSecondary": "Secondary",
+                    "dnsStep1": "<b>Settings &gt; Network &gt; Set Up Internet Connection</b> — pick Wi-Fi or LAN cable.",
+                    "dnsStep2": "<b>Choose Custom</b> — IP Address: Automatic, DHCP Host Name: Do Not Specify.",
+                    "dnsStep3": "<b>DNS Settings: Manual</b> — enter the two values above.",
+                    "dnsStep4": "<b>MTU: Automatic, Proxy Server: Do Not Use</b> — then finish the setup.",
+                    "dnsStep5": "<b>Press Circle (O)</b> to skip the connection test if it asks — the test does not need to pass.",
+                    "dnsNote": "If a system update is already downloaded on the console, delete it first in Settings &gt; System &gt; System Software Update."
+                },
+                "fr": {
+                    "tagline": "Hôte de jailbreak PS4 avec GoldHEN — choisissez votre firmware et c'est parti.",
+                    "fwHeading": "Choisissez votre <span>firmware</span>",
+                    "fwNote": "Choisissez l'hôte correspondant au firmware installé sur votre PlayStation 4.",
+                    "flow1": "PSFree + Lapse",
+                    "flow2": "CSSFontFace UAF + Lapse",
+                    "flow3": "SlopKit WebKit",
+                    "flow4": "SlopKit WebKit",
+                    "flow5": "SlopKit WebKit",
+                    "flow505": "WebKit Exploit",
+                    "flow672": "WebKit Exploit",
+                    "flow700": "PSFree + Lapse",
+                    "hen": "GoldHEN Dernière v2.4b18.14 / Stable v2.4b18.12",
+                    "henSingle": "GoldHEN v2.4b18.14",
+                    "go": "Sélectionner →",
+                    "howtoHeading": "Comment <span>utiliser</span>",
+                    "step1": "<b>Vérifiez votre firmware</b> sur la PS4 : Paramètres &gt; Système &gt; Informations système.",
+                    "step2": "<b>Ouvrez cette page</b> dans le navigateur de la PS4 et choisissez la carte correspondant exactement à votre firmware.",
+                    "step3": "<b>Suivez les étapes à l'écran</b> — l'hôte lance l'exploit et charge GoldHEN.",
+                    "step4": "<b>Après le succès</b>, GoldHEN est actif. Utilisez le mode repos (n'éteignez pas complètement la console) pour le conserver.",
+                    "howtoNote": "Utilisez toujours l'hôte correspondant exactement à votre firmware. Rouvrir un hôte après un jailbreak réussi est sans danger — il détecte GoldHEN et saute l'exploit.",
+                    "themesHeading": "<span>Thèmes</span>",
+                    "themesNote": "Choisissez un arrière-plan pour cette page. Votre choix est enregistré dans ce navigateur.",
+                    "dnsHeading": "Réglage <span>DNS</span> — bloquer les mises à jour",
+                    "dnsWhy": "Ce DNS bloque les serveurs de mise à jour de Sony, pour que votre PS4 ne se mette pas à jour par accident et ne perde pas le jailbreak. Réglez-le une fois et c'est fait.",
+                    "dnsPrimary": "Primaire",
+                    "dnsSecondary": "Secondaire",
+                    "dnsStep1": "<b>Paramètres &gt; Réseau &gt; Configurer la connexion Internet</b> — choisissez Wi-Fi ou câble LAN.",
+                    "dnsStep2": "<b>Choisissez Personnalisé</b> — Adresse IP : Automatique, Nom d'hôte DHCP : Ne pas spécifier.",
+                    "dnsStep3": "<b>Paramètres DNS : Manuel</b> — saisissez les deux valeurs ci-dessus.",
+                    "dnsStep4": "<b>MTU : Automatique, Serveur proxy : Ne pas utiliser</b> — puis terminez la configuration.",
+                    "dnsStep5": "<b>Appuyez sur Rond (O)</b> pour ignorer le test de connexion s'il le demande — le test n'a pas besoin de réussir.",
+                    "dnsNote": "Si une mise à jour système est déjà téléchargée sur la console, supprimez-la d'abord dans Paramètres &gt; Système &gt; Mise à jour du logiciel système."
+                }
+            };
+            function validLang(id) {
+                var i;
+                for (i = 0; i < LANGS.length; i++) {
+                    if (LANGS[i] === id) { return true; }
+                }
+                return false;
+            }
+            function applyLang(lang) {
+                var strings = STRINGS[lang] || STRINGS.ar;
+                var i, els, el, key;
+                els = document.querySelectorAll("[data-i18n]");
+                for (i = 0; i < els.length; i++) {
+                    el = els[i];
+                    key = el.getAttribute("data-i18n");
+                    if (strings[key]) { el.textContent = strings[key]; }
+                }
+                els = document.querySelectorAll("[data-i18n-html]");
+                for (i = 0; i < els.length; i++) {
+                    el = els[i];
+                    key = el.getAttribute("data-i18n-html");
+                    if (strings[key]) { el.innerHTML = strings[key]; }
+                }
+                document.documentElement.lang = lang;
+                var btns = document.querySelectorAll(".lang-btn");
+                var j, b, cls;
+                for (j = 0; j < btns.length; j++) {
+                    b = btns[j];
+                    cls = (" " + b.className + " ").replace(" active ", " ");
+                    if (b.getAttribute("data-lang") === lang) { cls = cls + "active "; }
+                    b.className = cls.replace(/^\s+|\s+$/g, "");
+                }
+            }
+            function saveLang(lang) {
+                try { localStorage.setItem(KEY, lang); } catch (e) {}
+                applyLang(lang);
+            }
+            var saved = "ar";
+            try {
+                var stored = localStorage.getItem(KEY);
+                if (stored && validLang(stored)) { saved = stored; }
+            } catch (e) {}
+            applyLang(saved);
+            var btns = document.querySelectorAll(".lang-btn");
+            var k;
+            for (k = 0; k < btns.length; k++) {
+                btns[k].onclick = (function (id) {
+                    return function () { saveLang(id); };
+                })(btns[k].getAttribute("data-lang"));
+            }
+        })();
+    </script>
+</body>
+</html>

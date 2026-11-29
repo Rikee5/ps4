@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" manifest="../navigation.manifest">
+
+<head>
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIKÉ // PS4 9.00-9.60 HOST / VERSION</title>
+    <style>
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; }
+        body {
+            background: #0b0e14;
+            color: #e8eaf0;
+            font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 17px;
+            line-height: 1.5;
+        }
+        a { color: #4da3ff; }
+        .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 20px; }
+
+        /* Header */
+        .header { border-bottom: 2px solid #0070d1; padding-bottom: 18px; }
+        .header h1 { font-size: 42px; font-weight: 800; letter-spacing: 1px; margin: 0; color: #ffffff; }
+        .header h1 span { color: #0070d1; }
+        .header .tagline { color: #9aa3b2; font-size: 18px; margin: 6px 0 0; }
+        .header .author { color: #c6ccd8; font-size: 15px; margin: 10px 0 0; }
+        .header .author a { color: #4da3ff; text-decoration: none; font-weight: 700; }
+        .header .author a:hover { text-decoration: underline; }
+
+        /* Section titles */
+        h2 { font-size: 22px; margin: 28px 0 14px; color: #ffffff; }
+        h2 span { color: #0070d1; }
+        .note { color: #9aa3b2; font-size: 15px; }
+
+        /* Status lines */
+        .status-list { list-style: none; margin: 14px 0 0; padding: 0; }
+        .status-list li { color: #c6ccd8; font-size: 15px; margin: 6px 0; }
+        .status-list .ok { color: #3fce6d; font-weight: 700; margin-right: 8px; }
+
+        /* Version cards */
+        .version-grid { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 -8px; }
+        .version-card {
+            -webkit-box-flex: 1; -webkit-flex: 1 1 280px; flex: 1 1 280px;
+            background: #141a26;
+            border: 1px solid #232c3d;
+            border-top: 4px solid #0070d1;
+            border-radius: 8px;
+            color: #e8eaf0;
+            cursor: pointer;
+            margin: 8px;
+            padding: 18px 16px;
+        }
+        .version-card:hover, .version-card:focus { background: #1a2233; border-color: #0070d1; outline: none; }
+        .card-index { color: #9aa3b2; display: block; font-size: 15px; margin-bottom: 8px; }
+        .version-badge { color: #9aa3b2; display: block; font-size: 13px; letter-spacing: 1px; margin-bottom: 6px; text-transform: uppercase; }
+        .version-card.latest .version-badge { color: #4da3ff; }
+        .version-title { color: #ffffff; font-size: 21px; font-weight: 700; }
+        .version-number { color: #4da3ff; }
+        .version-description { color: #9aa3b2; display: block; font-size: 15px; line-height: 1.5; margin-top: 8px; }
+        .card-action { color: #0070d1; display: block; font-size: 14px; font-weight: 700; margin-top: 12px; }
+
+        /* Themes */
+        .theme-row { margin: 0 -5px; }
+        .theme-btn {
+            background: #141a26;
+            border: 1px solid #232c3d;
+            border-radius: 20px;
+            color: #e8eaf0;
+            cursor: pointer;
+            display: inline-block;
+            font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 14px;
+            margin: 5px;
+            padding: 8px 16px;
+        }
+        .theme-btn:hover, .theme-btn:focus { border-color: #0070d1; outline: none; }
+        .theme-btn.active { background: #0070d1; border-color: #0070d1; color: #ffffff; font-weight: 700; }
+
+        /* Language switcher */
+        .lang-row { margin: 14px 0 0; }
+        .lang-btn {
+            background: #141a26;
+            border: 1px solid #232c3d;
+            border-radius: 20px;
+            color: #e8eaf0;
+            cursor: pointer;
+            display: inline-block;
+            font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 14px;
+            margin: 5px;
+            padding: 8px 16px;
+        }
+        .lang-btn:hover, .lang-btn:focus { border-color: #0070d1; outline: none; }
+        .lang-btn.active { background: #0070d1; border-color: #0070d1; color: #ffffff; font-weight: 700; }
+
+        /* Footer */
+        .footer { border-top: 1px solid #232c3d; color: #9aa3b2; font-size: 15px; margin-top: 30px; padding-top: 16px; text-align: center; }
+        .footer a { color: #4da3ff; text-decoration: none; font-weight: 700; }
+        .footer a:hover { text-decoration: underline; }
+
+        /* Theme backgrounds (dark overlay keeps text readable) */
+        body.theme-realmadrid { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-realmadrid.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-barcelona { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-barcelona.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-jujutsu { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-jujutsu.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-naruto { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-naruto.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-onepiece { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-onepiece.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-dragonball { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-dragonball.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-aot { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-aot.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-sololeveling { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-sololeveling.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-hunter { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-hunter.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-hisoka { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-hisoka.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+        body.theme-got { background-image: linear-gradient(rgba(11,17,25,0.78), rgba(11,17,25,0.80)), url("../theme-got.jpg"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+
+        @media (max-width: 760px) {
+            .header h1 { font-size: 34px; }
+            .version-grid { flex-direction: column; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="header">
+            <h1>RIK<span>É</span> // PS4 HOSTS</h1>
+            <p class="tagline" data-i18n="tagline">منتقي إصدار GoldHEN للبرنامج الثابت 9.00 – 9.60.</p>
+            <p class="author">Author: Riké // Telegram: <a href="https://t.me/rsalamouu">@Rsalamouu</a></p>
+        </div>
+
+        <div class="lang-row">
+            <button class="lang-btn" data-lang="ar" type="button">العربية</button>
+            <button class="lang-btn" data-lang="en" type="button">English</button>
+            <button class="lang-btn" data-lang="fr" type="button">Français</button>
+        </div>
+
+        <h2 data-i18n-html="chooseHeading">اختر <span>الإصدار</span></h2>
+        <p class="note" data-i18n="chooseNote">اختر إصدار GoldHEN الذي تريد تخزينه مؤقتًا واستخدامه مع مضيف PSFree 9.xx. البرنامج الثابت 9.00 – 9.60 جاهز.</p>
+        <ul class="status-list">
+            <li data-i18n-html="status1"><span class="ok">&#10003;</span> سلسلة PSFree 1.7 جاهزة</li>
+            <li data-i18n-html="status2"><span class="ok">&#10003;</span> إصداران متاحان</li>
+        </ul>
+
+        <h2 data-i18n-html="availHeading">الإصدارات <span>المتاحة</span></h2>
+        <p class="note" data-i18n="availNote">استخدم مفاتيح الأسهم للتنقل واضغط X للاختيار.</p>
+        <div class="version-grid">
+            <div class="version-card latest" onclick="selectVersion('v2.4b18.14')" tabindex="0"
+                data-version="latest">
+                <span class="card-index">01</span>
+                <span>
+                    <span class="version-badge latest" data-i18n="badgeLatest">الأحدث</span>
+                    <span class="version-title">GoldHEN <span class="version-number">v2.4b18.14</span></span>
+                    <span class="version-description" data-i18n="descLatest">أحدث إصدار مع ثبات محسّن وميزات جديدة وتوافق أفضل. يُنصح به لمعظم المستخدمين.</span>
+                </span>
+                <span class="card-action" data-i18n="cardAction">اختر &#8592;</span>
+            </div>
+
+            <div class="version-card" onclick="selectVersion('v2.4b18.12')" tabindex="0" data-version="stable">
+                <span class="card-index">02</span>
+                <span>
+                    <span class="version-badge" data-i18n="badgeStable">المستقر</span>
+                    <span class="version-title">GoldHEN <span class="version-number">v2.4b18.12</span></span>
+                    <span class="version-description" data-i18n="descStable">الإصدار المستقر السابق بموثوقية مثبتة. اختره إذا تسبب الإصدار الأحدث في مشاكل أو إذا كنت تفضّل أقصى قدر من الثبات.</span>
+                </span>
+                <span class="card-action" data-i18n="cardAction">اختر &#8592;</span>
+            </div>
+        </div>
+
+        <h2 data-i18n-html="themesHeading"><span>السمات</span></h2>
+        <p class="note" data-i18n="themesNote">اختر خلفية لهذه الصفحة. يتم حفظ اختيارك في هذا المتصفح.</p>
+        <div class="theme-row">
+            <button class="theme-btn" data-theme="default" type="button">Default</button>
+            <button class="theme-btn" data-theme="realmadrid" type="button">Real Madrid</button>
+            <button class="theme-btn" data-theme="barcelona" type="button">Barcelona</button>
+            <button class="theme-btn" data-theme="jujutsu" type="button">Jujutsu Kaisen</button>
+            <button class="theme-btn" data-theme="naruto" type="button">Naruto</button>
+            <button class="theme-btn" data-theme="onepiece" type="button">One Piece</button>
+            <button class="theme-btn" data-theme="dragonball" type="button">Dragon Ball</button>
+            <button class="theme-btn" data-theme="aot" type="button">Attack on Titan</button>
+            <button class="theme-btn" data-theme="sololeveling" type="button">Solo Leveling</button>
+            <button class="theme-btn" data-theme="hunter" type="button">Hunter × Hunter (Killua)</button>
+            <button class="theme-btn" data-theme="hisoka" type="button">Hunter × Hunter (Hisoka)</button>
+            <button class="theme-btn" data-theme="got" type="button">Game of Thrones</button>
+        </div>
+
+        <div class="footer">
+            Author: Riké // Telegram: <a href="https://t.me/rsalamouu">@Rsalamouu</a>
+        </div>
+    </div>
+
+    <script>
+        function selectVersion(version) {
+            // Store the selected version in localStorage
+            try { localStorage.setItem('selectedGoldHENVersion', version); } catch (error) {}
+
+            // Redirect to appropriate cache page based on version
+            if (version === 'v2.4b18.14') {
+                window.location.href = 'cache.html';
+            } else if (version === 'v2.4b18.12') {
+                window.location.href = 'cache5.html';
+            }
+        }
+
+        // Gamepad navigation
+        // Arrow keys are NOT intercepted: the PS4 browser moves its visible
+        // focus pointer natively. Cards are activated with X (Enter/Space).
+        var cards = document.querySelectorAll('.version-card');
+
+        // Handle X (Enter/Space) on focused cards
+        for (var cardIndex = 0; cardIndex < cards.length; cardIndex++) {
+            var card = cards[cardIndex];
+            card.addEventListener('keydown', function (event) {
+                var cardKey = event.key || event.keyCode;
+                if (cardKey === 'Enter' || cardKey === ' ' || cardKey === 13 || cardKey === 32) {
+                    event.preventDefault();
+                    this.click();
+                }
+            });
+        }
+
+        // Add click animation effect
+        var animatedCards = document.querySelectorAll('.version-card');
+        for (var animatedIndex = 0; animatedIndex < animatedCards.length; animatedIndex++) {
+            var animatedCard = animatedCards[animatedIndex];
+            animatedCard.addEventListener('mousedown', function () {
+                this.style.transform = 'translateY(-2px) scale(0.98)';
+            });
+
+            animatedCard.addEventListener('mouseup', function () {
+                this.style.transform = 'translateY(-5px) scale(1)';
+            });
+
+            animatedCard.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateY(0px) scale(1)';
+            });
+
+            animatedCard.addEventListener('blur', function () {
+                this.style.transform = 'translateY(0px) scale(1)';
+            });
+        }
+    </script>
+
+    <script>
+        (function () {
+            var KEY = "rikehost_theme";
+            var THEMES = ["default", "realmadrid", "barcelona", "jujutsu", "naruto", "onepiece", "dragonball", "aot", "sololeveling", "hunter", "hisoka", "got"];
+            var btns = document.querySelectorAll(".theme-btn");
+            function validTheme(id) {
+                var i;
+                for (i = 0; i < THEMES.length; i++) {
+                    if (THEMES[i] === id) { return true; }
+                }
+                return false;
+            }
+            function applyTheme(id) {
+                var c = document.body.className;
+                var i;
+                for (i = 0; i < THEMES.length; i++) {
+                    c = (" " + c + " ").replace(" theme-" + THEMES[i] + " ", " ");
+                }
+                c = c.replace(/^\s+|\s+$/g, "");
+                if (id !== "default") {
+                    c = (c + " theme-" + id).replace(/^\s+|\s+$/g, "");
+                }
+                document.body.className = c;
+                var j, b, cls;
+                for (j = 0; j < btns.length; j++) {
+                    b = btns[j];
+                    cls = (" " + b.className + " ").replace(" active ", " ");
+                    if (b.getAttribute("data-theme") === id) { cls = cls + "active "; }
+                    b.className = cls.replace(/^\s+|\s+$/g, "");
+                }
+            }
+            function saveTheme(id) {
+                try { localStorage.setItem(KEY, id); } catch (e) {}
+                applyTheme(id);
+            }
+            var saved = "default";
+            try {
+                var stored = localStorage.getItem(KEY);
+                if (stored && validTheme(stored)) { saved = stored; }
+            } catch (e) {}
+            applyTheme(saved);
+            var k;
+            for (k = 0; k < btns.length; k++) {
+                btns[k].onclick = (function (id) {
+                    return function () { saveTheme(id); };
+                })(btns[k].getAttribute("data-theme"));
+            }
+        })();
+    </script>
+
+    <script>
+        (function () {
+            var KEY = "rikehost_lang";
+            var LANGS = ["ar", "en", "fr"];
+            var STRINGS = {
+                "ar": {
+                    "tagline": "منتقي إصدار GoldHEN للبرنامج الثابت 9.00 – 9.60.",
+                    "chooseHeading": "اختر <span>الإصدار</span>",
+                    "chooseNote": "اختر إصدار GoldHEN الذي تريد تخزينه مؤقتًا واستخدامه مع مضيف PSFree 9.xx. البرنامج الثابت 9.00 – 9.60 جاهز.",
+                    "status1": "<span class=\"ok\">&#10003;</span> سلسلة PSFree 1.7 جاهزة",
+                    "status2": "<span class=\"ok\">&#10003;</span> إصداران متاحان",
+                    "availHeading": "الإصدارات <span>المتاحة</span>",
+                    "availNote": "استخدم مفاتيح الأسهم للتنقل واضغط X للاختيار.",
+                    "badgeLatest": "الأحدث",
+                    "badgeStable": "المستقر",
+                    "descLatest": "أحدث إصدار مع ثبات محسّن وميزات جديدة وتوافق أفضل. يُنصح به لمعظم المستخدمين.",
+                    "descStable": "الإصدار المستقر السابق بموثوقية مثبتة. اختره إذا تسبب الإصدار الأحدث في مشاكل أو إذا كنت تفضّل أقصى قدر من الثبات.",
+                    "cardAction": "اختر ←",
+                    "themesHeading": "<span>السمات</span>",
+                    "themesNote": "اختر خلفية لهذه الصفحة. يتم حفظ اختيارك في هذا المتصفح."
+                },
+                "en": {
+                    "tagline": "GoldHEN version picker for firmware 9.00 – 9.60.",
+                    "chooseHeading": "Choose your <span>version</span>",
+                    "chooseNote": "Select the GoldHEN version to cache and use with the PSFree 9.xx host. Firmware 9.00 – 9.60 ready.",
+                    "status1": "<span class=\"ok\">&#10003;</span> PSFree 1.7 chain ready",
+                    "status2": "<span class=\"ok\">&#10003;</span> 2 builds available",
+                    "availHeading": "Available <span>versions</span>",
+                    "availNote": "Use the arrow keys to move and press X to select.",
+                    "badgeLatest": "Latest",
+                    "badgeStable": "Stable",
+                    "descLatest": "Newest release with improved stability, new features, and better compatibility. Recommended for most users.",
+                    "descStable": "Previous stable release with proven reliability. Choose this if the latest version causes issues or you prefer maximum stability.",
+                    "cardAction": "Select →",
+                    "themesHeading": "<span>Themes</span>",
+                    "themesNote": "Pick a background for this page. Your choice is saved on this browser."
+                },
+                "fr": {
+                    "tagline": "Sélecteur de version GoldHEN pour le firmware 9.00 – 9.60.",
+                    "chooseHeading": "Choisissez votre <span>version</span>",
+                    "chooseNote": "Sélectionnez la version de GoldHEN à mettre en cache et à utiliser avec l'hôte PSFree 9.xx. Firmware 9.00 – 9.60 prêt.",
+                    "status1": "<span class=\"ok\">&#10003;</span> Chaîne PSFree 1.7 prête",
+                    "status2": "<span class=\"ok\">&#10003;</span> 2 versions disponibles",
+                    "availHeading": "Versions <span>disponibles</span>",
+                    "availNote": "Utilisez les touches fléchées pour naviguer et appuyez sur X pour sélectionner.",
+                    "badgeLatest": "Dernière",
+                    "badgeStable": "Stable",
+                    "descLatest": "Dernière version avec une stabilité améliorée, de nouvelles fonctionnalités et une meilleure compatibilité. Recommandée pour la plupart des utilisateurs.",
+                    "descStable": "Version stable précédente à la fiabilité éprouvée. Choisissez-la si la dernière version pose problème ou si vous préférez une stabilité maximale.",
+                    "cardAction": "Sélectionner →",
+                    "themesHeading": "<span>Thèmes</span>",
+                    "themesNote": "Choisissez un arrière-plan pour cette page. Votre choix est enregistré dans ce navigateur."
+                }
+            };
+            function validLang(id) {
+                var i;
+                for (i = 0; i < LANGS.length; i++) {
+                    if (LANGS[i] === id) { return true; }
+                }
+                return false;
+            }
+            function applyLang(lang) {
+                var strings = STRINGS[lang] || STRINGS.ar;
+                var i, els, el, key;
+                els = document.querySelectorAll("[data-i18n]");
+                for (i = 0; i < els.length; i++) {
+                    el = els[i];
+                    key = el.getAttribute("data-i18n");
+                    if (strings[key]) { el.textContent = strings[key]; }
+                }
+                els = document.querySelectorAll("[data-i18n-html]");
+                for (i = 0; i < els.length; i++) {
+                    el = els[i];
+                    key = el.getAttribute("data-i18n-html");
+                    if (strings[key]) { el.innerHTML = strings[key]; }
+                }
+                document.documentElement.lang = lang;
+                var btns = document.querySelectorAll(".lang-btn");
+                var j, b, cls;
+                for (j = 0; j < btns.length; j++) {
+                    b = btns[j];
+                    cls = (" " + b.className + " ").replace(" active ", " ");
+                    if (b.getAttribute("data-lang") === lang) { cls = cls + "active "; }
+                    b.className = cls.replace(/^\s+|\s+$/g, "");
+                }
+            }
+            function saveLang(lang) {
+                try { localStorage.setItem(KEY, lang); } catch (e) {}
+                applyLang(lang);
+            }
+            var saved = "ar";
+            try {
+                var stored = localStorage.getItem(KEY);
+                if (stored && validLang(stored)) { saved = stored; }
+            } catch (e) {}
+            applyLang(saved);
+            var btns = document.querySelectorAll(".lang-btn");
+            var k;
+            for (k = 0; k < btns.length; k++) {
+                btns[k].onclick = (function (id) {
+                    return function () { saveLang(id); };
+                })(btns[k].getAttribute("data-lang"));
+            }
+        })();
+    </script>
+</body>
+
+</html>
