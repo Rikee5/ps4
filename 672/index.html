@@ -21,7 +21,7 @@
     /* Header */
     .header { border-bottom: 2px solid #0070d1; padding-bottom: 18px; }
     .header h1 { font-size: 42px; font-weight: 800; letter-spacing: 1px; margin: 0; color: #ffffff; }
-    .header h1 span { color: #0070d1; }
+    .header h1 span { color: #ffffff; }
     .header .tagline { color: #9aa3b2; font-size: 18px; margin: 6px 0 0; }
     .header .author { color: #c6ccd8; font-size: 15px; margin: 10px 0 0; }
     .header .author a { color: #4da3ff; text-decoration: none; font-weight: 700; }
@@ -170,7 +170,7 @@ else {
     <div class="wrap">
         <div class="header">
             <h1>RIK<span>&Eacute;</span> // PS4 HOSTS</h1>
-            <p class="tagline" data-i18n="tagline">مضيف جيلبريك لجهاز PS4 بإصدار البرنامج الثابت 6.72 مع GoldHEN.</p>
+            <p class="tagline" data-i18n="tagline">PS4 6.72 host</p>
             <p class="author">Author: Riké // Telegram: <a href="https://t.me/rsalamouu">@Rsalamouu</a></p>
         </div>
 
@@ -181,11 +181,10 @@ else {
         </div>
 
         <h2 data-i18n-html="hostHeading">مضيف <span>6.72</span></h2>
-        <p class="fwline" data-i18n-html="fwLine">البرنامج الثابت <b>6.72</b> جاهز.</p>
 
         <section class="status">
             <div id="msgs" data-i18n="statusReady">جاهز — اختر حمولة للبدء.</div>
-            <p class="counters"><span class="pass" data-i18n="passLabel">ناجح</span> = <span id="passCounter"></span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="fail" data-i18n="failLabel">فاشل</span> = <span id="failCounter"></span></p>
+            <span id="passCounter" style="display:none"></span><span id="failCounter" style="display:none"></span>
         </section>
 
         <div id="menu">
@@ -717,7 +716,7 @@ loadScript1();
             var LANGS = ["ar", "en", "fr"];
             var STRINGS = {
                 "ar": {
-                    "tagline": "مضيف جيلبريك لجهاز PS4 بإصدار البرنامج الثابت 6.72 مع GoldHEN.",
+                    "tagline": "PS4 6.72 host",
                     "hostHeading": "مضيف <span>6.72</span>",
                     "fwLine": "البرنامج الثابت <b>6.72</b> جاهز.",
                     "statusReady": "جاهز — اختر حمولة للبدء.",
@@ -783,7 +782,7 @@ loadScript1();
                     "themesNote": "اختر خلفية لهذه الصفحة. يتم حفظ اختيارك في هذا المتصفح."
                 },
                 "en": {
-                    "tagline": "PS4 jailbreak host for firmware 6.72 with GoldHEN.",
+                    "tagline": "PS4 6.72 host",
                     "hostHeading": "6.72 <span>host</span>",
                     "fwLine": "Firmware <b>6.72</b> ready.",
                     "statusReady": "Ready — pick a payload to start.",
@@ -849,7 +848,7 @@ loadScript1();
                     "themesNote": "Pick a background for this page. Your choice is saved on this browser."
                 },
                 "fr": {
-                    "tagline": "Hôte de jailbreak PS4 pour le firmware 6.72 avec GoldHEN.",
+                    "tagline": "PS4 6.72 host",
                     "hostHeading": "Hôte <span>6.72</span>",
                     "fwLine": "Firmware <b>6.72</b> prêt.",
                     "statusReady": "Prêt — choisissez un payload pour commencer.",

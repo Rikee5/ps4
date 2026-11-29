@@ -65,8 +65,6 @@ function CalcTime(dur) {
     min = Math.floor(dur / 1000 / 60 - hrs * 60);
     sec = Math.floor(dur / 1000 - min * 60);
     mil = dur.toString().slice(-3);
-    if (min !== 0) ShowDuration = ' - WK Exploited In : ' + min + ' minute' + (min === 1 ? '' : 's') + ', ' + sec + ' second' + (sec === 1 ? '' : 's');
-    else ShowDuration = ' - Exploited In: ' + sec + ' second' + (sec === 1 ? '' : 's');
 }
 function StartTimer() { StartTime = Date.now(); }
-function EndTimer() { EndTime = Date.now(); CalcTime(EndTime - StartTime); document.title += ShowDuration; }
+function EndTimer() { EndTime = Date.now(); }

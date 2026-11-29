@@ -22,7 +22,7 @@
         /* Header */
         .header { border-bottom: 2px solid #0070d1; padding-bottom: 18px; }
         .header h1 { font-size: 42px; font-weight: 800; letter-spacing: 1px; margin: 0; color: #ffffff; }
-        .header h1 span { color: #0070d1; }
+        .header h1 span { color: #ffffff; }
         .header .tagline { color: #9aa3b2; font-size: 18px; margin: 6px 0 0; }
         .header .author { color: #c6ccd8; font-size: 15px; margin: 10px 0 0; }
         .header .author a { color: #4da3ff; text-decoration: none; font-weight: 700; }
@@ -151,27 +151,18 @@
     <div class="wrap">
         <div class="header">
             <h1>RIK<span>É</span> // PS4 HOSTS</h1>
-            <p class="tagline">PSFree 9.00 – 9.60 host — online and offline Lapse auto GoldHEN.</p>
+            <p class="tagline">PSFree 9.00-9.60 host</p>
             <p class="author">Author: Riké // Telegram: <a href="https://t.me/rsalamouu">@Rsalamouu</a></p>
         </div>
 
         <h2>PSFree <span>9.00 – 9.60</span> host</h2>
-        <p class="note">The exploit runs automatically when this page loads. GoldHEN v2.4b18.12 is staged for your console.</p>
-        <ul class="status-list">
-            <li><span class="ok">&#10003;</span> PSFree 1.7 chain ready</li>
-            <li><span class="ok">&#10003;</span> GoldHEN v2.4b18.12 staged</li>
-            <li><span class="ok">&#10003;</span> Offline cache ready</li>
-        </ul>
-        <p class="fw-display">Firmware: <span id="PS4fw"></span></p>
+        <span id="PS4fw" style="display:none"></span>
 
         <div class="status">
             <div id="notify" class="notification"><div id="log"></div></div>
             <pre id="console" style="display:none" aria-hidden="true"></pre>
-            <div class="jailbreak-status" id="msgs2">Ready to Jailbreak</div>
-            <div class="status-meta">
-                <span class="status-pass">Successful attempts: <span id="passCounter">0</span></span>
-                <span class="status-fail">Unsuccessful attempts: <span id="failCounter">0</span></span>
-            </div>
+            <div id="msgs2" style="display:none">Ready to Jailbreak</div>
+            <span id="passCounter" style="display:none">0</span><span id="failCounter" style="display:none">0</span>
         </div>
 
         <h2><span>Payloads</span></h2>

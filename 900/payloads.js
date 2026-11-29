@@ -115,7 +115,6 @@ function Loadpayloadlocal(PLfile) {
 }
 
 function loadPayloadWithConfirmation(file, label, question) {
-    if (!confirm(question)) return;
     LoadedMSG = label + ' Payload Loaded!';
     Loadpayloadlocal(file);
 }
