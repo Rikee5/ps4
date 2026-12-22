@@ -1,4 +1,5 @@
 CACHE MANIFEST
+# rike-goldhen-b192-20261222
 # RIKÉ // PS4 5.05 HOST
 
 CACHE:
@@ -35,7 +36,7 @@ fan-threshold70.bin
 fan-threshold75.bin
 ftp.bin
 goldhen_2.4b18.12.bin
-goldhen_2.4b18.14.bin
+goldhen_2.4b19.2.bin
 kernel-dumper.bin
 parental-controls.bin
 ps4debug100.bin

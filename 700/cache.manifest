@@ -1,4 +1,5 @@
 CACHE MANIFEST
+# rike-goldhen-b192-20261222
 # RIKÉ // PS4 7.00-8.52 HOST - v1
 
 CACHE:
@@ -6,7 +7,7 @@ index.html
 cache.html
 cache.manifest
 ../favicon.png
-goldhen_2.4b18.14.bin
+goldhen_2.4b19.2.bin
 alert.js
 config.js
 lapse.js

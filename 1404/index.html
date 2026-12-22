@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="cache.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIKÉ // PS4 14.04 — 1404hen</title>
+<style>
+body{margin:0;background:#0b0f14;color:#e8eef4;font-family:Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:34px;margin:0 0 6px}h1 span{color:#0070d1}
+.author{color:#9fb3c8}.card{background:#121a23;border:1px solid #22344a;border-radius:16px;padding:20px;margin:18px 0}
+.warn{border-color:#8a6d1f;background:#1d1808}.danger{border-color:#8a2f2f;background:#1d0d0d}
+code{background:#0b0f14;border:1px solid #22344a;border-radius:8px;padding:2px 7px;direction:ltr;display:inline-block}
+a.btn{display:inline-block;background:#0070d1;color:#fff;text-decoration:none;font-weight:bold;border-radius:12px;padding:13px 18px;margin:6px 0}
+a{color:#5db2ff}li{margin:9px 0;line-height:1.7}p{line-height:1.7}
+.lang-row{margin:14px 0}.lang-btn{background:#121a23;color:#e8eef4;border:1px solid #22344a;border-radius:10px;padding:9px 14px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>RIK<span>É</span> // PS4 14.04</h1>
+<p class="author">Author: Riké // Telegram: <a href="https://t.me/rsalamouu">@Rsalamouu</a></p>
+<div class="lang-row">
+<button class="lang-btn" data-lang="ar" type="button">العربية</button>
+<button class="lang-btn" data-lang="en" type="button">English</button>
+<button class="lang-btn" data-lang="fr" type="button">Français</button>
+</div>
+
+<div class="card warn">
+<h2 data-i18n="title">14.04 — تجريبي، يحتاج حاسوب</h2>
+<p data-i18n="intro">هذه الصفحة ليست جيلبريك من المتصفح مباشرة. طريقة 14.04 العامة هي 1404hen من SaudiDos: خادم صغير على الحاسوب، ثم صفحة على PS4 وزر JB واحد.</p>
+</div>
+
+<div class="card">
+<h2 data-i18n="stepsTitle">الخطوات</h2>
+<ol>
+<li data-i18n-html="s1">نزّل المشروع الرسمي فقط: <a href="https://github.com/saudid0s/1404hen">github.com/saudid0s/1404hen</a></li>
+<li data-i18n-html="s2">على الحاسوب (Python 3، نفس الشبكة مع PS4) شغّل: <code>python serve_1404.py</code></li>
+<li data-i18n-html="s3">على PS4 افتح: <code>http://&lt;this-pc&gt;:1992/index.html</code> وانتظر حتى يظهر زر <b>JB</b> ثم اضغطه مرة واحدة.</li>
+<li data-i18n="s4">لا تضغط Refresh ولا Back أثناء التشغيل. وميض الشاشة وإغلاق الصفحة في النهاية عادي: HEN يعيد تشغيل الواجهة.</li>
+</ol>
+<a class="btn" href="https://github.com/saudid0s/1404hen" data-i18n="download">تنزيل 1404hen الرسمي</a>
+<p><a href="goldhen_2.4b19.2.bin" data-i18n="payload">GoldHEN v2.4b19.2 payload (يدعم 14.04)</a></p>
+</div>
+
+<div class="card danger">
+<h2 data-i18n="warnTitle">تحذيرات مهمة</h2>
+<ul>
+<li data-i18n="w1">مرة واحدة في كل إقلاع فقط. بين المحاولات: إطفاء كامل للجهاز ثم تشغيله من جديد.</li>
+<li data-i18n="w2">لا تحدّث إلى 14.05: لا يوجد exploit عام لها، والتحديث يغلق الطريق.</li>
+<li data-i18n="w3">1404hen يعطي HEN 2.2.0، وليس GoldHEN كاملًا بحد ذاته. GoldHEN v2.4b19.2 يدعم 14.04 كـ payload.</li>
+<li data-i18n="w4">شغّل الخادم على شبكة تثق فيها فقط.</li>
+</ul>
+</div>
+<p><a href="../index.html" data-i18n="back">← رجوع لاختيار الإصدار</a></p>
+</div>
+<script>
+(function(){
+var STRINGS={
+ar:{title:"14.04 — تجريبي، يحتاج حاسوب",intro:"هذه الصفحة ليست جيلبريك من المتصفح مباشرة. طريقة 14.04 العامة هي 1404hen من SaudiDos: خادم صغير على الحاسوب، ثم صفحة على PS4 وزر JB واحد.",stepsTitle:"الخطوات",s1:'نزّل المشروع الرسمي فقط: <a href="https://github.com/saudid0s/1404hen">github.com/saudid0s/1404hen</a>',s2:'على الحاسوب (Python 3، نفس الشبكة مع PS4) شغّل: <code>python serve_1404.py</code>',s3:'على PS4 افتح: <code>http://&lt;this-pc&gt;:1992/index.html</code> وانتظر حتى يظهر زر <b>JB</b> ثم اضغطه مرة واحدة.',s4:"لا تضغط Refresh ولا Back أثناء التشغيل. وميض الشاشة وإغلاق الصفحة في النهاية عادي: HEN يعيد تشغيل الواجهة.",download:"تنزيل 1404hen الرسمي",payload:"GoldHEN v2.4b19.2 payload (يدعم 14.04)",warnTitle:"تحذيرات مهمة",w1:"مرة واحدة في كل إقلاع فقط. بين المحاولات: إطفاء كامل للجهاز ثم تشغيله من جديد.",w2:"لا تحدّث إلى 14.05: لا يوجد exploit عام لها، والتحديث يغلق الطريق.",w3:"1404hen يعطي HEN 2.2.0، وليس GoldHEN كاملًا بحد ذاته. GoldHEN v2.4b19.2 يدعم 14.04 كـ payload.",w4:"شغّل الخادم على شبكة تثق فيها فقط.",back:"← رجوع لاختيار الإصدار"},
+en:{title:"14.04 — beta, PC required",intro:"This page is not a direct browser jailbreak. The public 14.04 method is SaudiDos 1404hen: a small PC server, then a PS4 page with one JB button.",stepsTitle:"Steps",s1:'Download only the official project: <a href="https://github.com/saudid0s/1404hen">github.com/saudid0s/1404hen</a>',s2:'On the PC (Python 3, same network as the PS4) run: <code>python serve_1404.py</code>',s3:'On the PS4 open: <code>http://&lt;this-pc&gt;:1992/index.html</code>, wait for the <b>JB</b> button, press it once.',s4:"Do not Refresh or go Back during the run. Screen blink and page closing at the end is normal: HEN restarts the UI.",download:"Download official 1404hen",payload:"GoldHEN v2.4b19.2 payload (supports 14.04)",warnTitle:"Important warnings",w1:"Once per boot only. Between attempts: full shutdown, then cold boot.",w2:"Do not update to 14.05: no public exploit, updating closes the door.",w3:"1404hen gives HEN 2.2.0, not full GoldHEN by itself. GoldHEN v2.4b19.2 supports 14.04 as a payload.",w4:"Run the server only on a network you trust.",back:"← Back to firmware choice"},
+fr:{title:"14.04 — bêta, PC requis",intro:"Cette page n'est pas un jailbreak direct depuis le navigateur. La méthode publique 14.04 est 1404hen de SaudiDos : un petit serveur PC, puis une page PS4 avec un bouton JB.",stepsTitle:"Étapes",s1:'Téléchargez uniquement le projet officiel : <a href="https://github.com/saudid0s/1404hen">github.com/saudid0s/1404hen</a>',s2:'Sur le PC (Python 3, même réseau que la PS4) lancez : <code>python serve_1404.py</code>',s3:'Sur la PS4 ouvrez : <code>http://&lt;this-pc&gt;:1992/index.html</code>, attendez le bouton <b>JB</b>, appuyez une fois.',s4:"Ne faites ni Refresh ni Retour pendant l'exécution. Le clignotement et la fermeture à la fin sont normaux : HEN redémarre l'interface.",download:"Télécharger 1404hen officiel",payload:"Payload GoldHEN v2.4b19.2 (supporte 14.04)",warnTitle:"Avertissements importants",w1:"Une fois par démarrage seulement. Entre les tentatives : extinction complète puis démarrage à froid.",w2:"Ne mettez pas à jour vers 14.05 : aucun exploit public, la mise à jour ferme la porte.",w3:"1404hen donne HEN 2.2.0, pas GoldHEN complet à lui seul. GoldHEN v2.4b19.2 supporte 14.04 comme payload.",w4:"Lancez le serveur uniquement sur un réseau de confiance.",back:"← Retour au choix du firmware"}
+};
+function apply(lang){
+  var s=STRINGS[lang]||STRINGS.ar;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==="ar"?"rtl":"ltr");
+  var els=document.querySelectorAll("[data-i18n],[data-i18n-html]");
+  for(var i=0;i<els.length;i++){
+    var k=els[i].getAttribute("data-i18n-html")||els[i].getAttribute("data-i18n");
+    if(s[k]==null)continue;
+    if(els[i].hasAttribute("data-i18n-html"))els[i].innerHTML=s[k];else els[i].textContent=s[k];
+  }
+  try{localStorage.setItem("rikehost_lang",lang);}catch(e){}
+}
+var btns=document.querySelectorAll(".lang-btn");
+for(var i=0;i<btns.length;i++)(function(b){b.onclick=function(){apply(b.getAttribute("data-lang"));};})(btns[i]);
+var saved="ar";try{saved=localStorage.getItem("rikehost_lang")||"ar";}catch(e){}
+apply(STRINGS[saved]?saved:"ar");
+})();
+</script>
+</body>
+</html>

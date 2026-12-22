@@ -1,4 +1,5 @@
 CACHE MANIFEST
+# rike-goldhen-b192-20261222
 # rikehost-1402-v1
 
 CACHE:
@@ -26,11 +27,11 @@ slopkit/patches/1350.bin
 slopkit/patches/1352.bin
 slopkit/patches/1400.bin
 slopkit/patches/1402.bin
-goldhen_2.4b18.14.bin
+goldhen_2.4b19.2.bin
 goldhen_2.4b18.12.bin
 
 jb.html?log=1
-jb.html?payload=goldhen_2.4b18.14.bin&log=1
+jb.html?payload=goldhen_2.4b19.2.bin&log=1
 jb.html?payload=goldhen_2.4b18.12.bin&log=1
 
 NETWORK:

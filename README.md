@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/platform-PlayStation%204-151515?style=for-the-badge&logo=playstation&logoColor=0070d1" alt="Platform: PlayStation 4">
-  <img src="https://img.shields.io/badge/firmware-5.05--14.02-151515?style=for-the-badge&color=0070d1" alt="Firmware range: 5.05 to 14.02">
+  <img src="https://img.shields.io/badge/firmware-5.05--14.04-151515?style=for-the-badge&color=0070d1" alt="Firmware range: 5.05 to 14.04">
   <img src="https://img.shields.io/badge/mode-offline--first-151515?style=for-the-badge&color=242424" alt="Offline-first">
   <img src="https://img.shields.io/badge/UI-clean%20cards-151515?style=for-the-badge&color=0070d1" alt="Clean card interface">
 </p>
@@ -15,8 +15,8 @@
 ```text
 RIKÉ // PS4 HOSTS
 
-8 host routes detected
-GoldHEN v2.4b18.14 (Latest) / v2.4b18.12 (Stable) staged
+9 host routes detected
+GoldHEN v2.4b19.2 (Latest) / v2.4b18.12 (Stable) staged
 Offline cache ready
 ```
 
@@ -45,14 +45,15 @@ RIKÉ PS4 Hosts is a self-contained collection of static PS4 host pages. One ent
 
 ## What this project provides
 
-- A clean card-style firmware selector at [`index.html`](./index.html), covering firmware 5.05 to 14.02 in 8 routes.
+- A clean card-style firmware selector at [`index.html`](./index.html), covering firmware 5.05 to 14.04 in 9 routes.
 - A 5.05 WebKit host flow with a payload menu.
 - A 6.72 WebKit host flow with a payload menu.
 - A PSFree/Lapse host flow for firmware 7.00–8.52.
 - A PSFree/Lapse host flow for firmware 9.00–9.60.
 - A CSSFontFace UAF host flow for firmware 9.00–11.02.
 - SlopKit WebKit host flows for firmware 11.00–13.00, 13.02–13.52 and 14.00–14.02.
-- Repository-bundled GoldHEN v2.4b18.14 (Latest) and v2.4b18.12 (Stable) where the host offers both builds.
+- Firmware 14.04 page for SaudiDos 1404hen (PC-server flow, beta, once per boot). GoldHEN v2.4b19.2 supports 14.04 as a payload; 14.05 has no public exploit — do not update to 14.05.
+- Repository-bundled GoldHEN v2.4b19.2 (Latest) and v2.4b18.12 (Stable) where the host offers both builds.
 - AppCache-based offline operation with firmware-specific cache and manifest files.
 - Firmware-specific payload utilities on the host branches that provide them.
 - A clean dark design with a PlayStation blue accent on the firmware selector; the host pages keep their own compact layouts.
@@ -62,14 +63,15 @@ RIKÉ PS4 Hosts is a self-contained collection of static PS4 host pages. One ent
 
 | # | Firmware | Entry point | Exploit flow | GoldHEN | Utility payloads |
 |---|---|---|---|---|---|
-| 01 | **5.05** | `505/index.html` | WebKit Exploit | Latest `v2.4b18.14` / Stable `v2.4b18.12` | Included |
-| 02 | **6.72** | `672/index.html` | WebKit Exploit | `v2.4b18.14` | Included |
-| 03 | **7.00–8.52** | `700/index.html` | PSFree + Lapse | `v2.4b18.14` | Upstream payload only |
+| 01 | **5.05** | `505/index.html` | WebKit Exploit | Latest `v2.4b19.2` / Stable `v2.4b18.12` | Included |
+| 02 | **6.72** | `672/index.html` | WebKit Exploit | `v2.4b19.2` | Included |
+| 03 | **7.00–8.52** | `700/index.html` | PSFree + Lapse | `v2.4b19.2` | Upstream payload only |
 | 04 | **9.00–9.60** | `900/version-selector.html` | PSFree + Lapse | Version selector | Included |
 | 05 | **9.00–11.02** | `css/version-selector.html` | CSSFontFace UAF + Lapse/NetCtrl | `stable` or `latest` | No separate menu |
-| 06 | **11.00–13.00** | `1300/index.html` | SlopKit WebKit (Lapse / Poops) | Latest `v2.4b18.14` / Stable `v2.4b18.12` | Upstream payload only |
-| 07 | **13.02–13.52** | `1352/index.html` | SlopKit WebKit (GoldHEN) | Latest `v2.4b18.14` / Stable `v2.4b18.12` | Upstream payload only |
-| 08 | **14.00–14.02** | `1402/index.html` | SlopKit WebKit (GoldHEN) | Latest `v2.4b18.14` / Stable `v2.4b18.12` | Upstream payload only |
+| 06 | **11.00–13.00** | `1300/index.html` | SlopKit WebKit (Lapse / Poops) | Latest `v2.4b19.2` / Stable `v2.4b18.12` | Upstream payload only |
+| 07 | **13.02–13.52** | `1352/index.html` | SlopKit WebKit (GoldHEN) | Latest `v2.4b19.2` / Stable `v2.4b18.12` | Upstream payload only |
+| 08 | **14.00–14.02** | `1402/index.html` | SlopKit WebKit (GoldHEN) | Latest `v2.4b19.2` / Stable `v2.4b18.12` | Upstream payload only |
+| 09 | **14.04** | `1404/index.html` | SaudiDos 1404hen (PC server, beta) | HEN 2.2.0 via 1404hen; GoldHEN `v2.4b19.2` payload included | PC required |
 
 The root selector stores the selected firmware locally and routes to the correct branch. Always use the host intended for the exact firmware installed on the console.
 
@@ -78,7 +80,7 @@ Already-loaded guards: the 1300 chains check `getuid`/`setuid(0)` after the user
 ## How the host works
 
 ```text
-index.html ──► firmware selector (8 routes, 5.05 – 14.02)
+index.html ──► firmware selector (9 routes, 5.05 – 14.04)
                      │
       ┌────────┬──────┼───────┬────────┐
       ▼        ▼      ▼       ▼        ▼
@@ -100,19 +102,19 @@ The project is intentionally static. HTML pages provide the interface, JavaScrip
 
 The repository contains two GoldHEN builds where the host offers a choice:
 
-- **GoldHEN v2.4b18.14** — Latest, the primary/default build.
+- **GoldHEN v2.4b19.2** — Latest, the primary/default build.
 - **GoldHEN v2.4b18.12** — Stable, the previous build.
 
-Where a host offers both, the choice is Latest (v2.4b18.14) or Stable (v2.4b18.12):
+Where a host offers both, the choice is Latest (v2.4b19.2) or Stable (v2.4b18.12):
 
 - The 5.05 branch offers both as payload buttons on its menu.
 - The 9.00–9.60 branch selects a build through its version selector and cache page.
 - The CSSFontFace branch uses [`css/version-selector.html`](./css/version-selector.html), which routes to:
-  - [`css/latest/index.html`](./css/latest/index.html) for v2.4b18.14;
+  - [`css/latest/index.html`](./css/latest/index.html) for v2.4b19.2;
   - [`css/stable/index.html`](./css/stable/index.html) for v2.4b18.12.
 - The 11.00–13.00, 13.02–13.52 and 14.00–14.02 branches offer both on their entry page picker.
 
-The 6.72 and 7.00–8.52 branches load a single GoldHEN build: v2.4b18.14.
+The 6.72 and 7.00–8.52 branches load a single GoldHEN build: v2.4b19.2.
 
 ## Payload tools
 
@@ -160,8 +162,8 @@ All host branches use relative assets and browser application caching. Cache fil
 | **9.00–9.60** | Select a build in `900/version-selector.html`, then use `cache.html` or `cache5.html` to install `PSPulse.manifest` or `PSPulse5.manifest`. |
 | **CSSFontFace** | Select a build in `css/version-selector.html`; the chosen `stable` or `latest` page uses its own `cache.manifest` with per-file SHA-256 hashes. |
 | **1300** | Open `1300/index.html`; the current build is stored directly in `1300/` and installs its own `cache.manifest` automatically. |
-| **1352** | Open `1352/index.html` (GoldHEN `v2.4b18.14` Latest / `v2.4b18.12` Stable for 13.02–13.52); the page installs its own `cache.manifest` automatically, cache updates require a tap to reload. |
-| **1402** | Open `1402/index.html` (GoldHEN `v2.4b18.14` Latest / `v2.4b18.12` Stable for 14.00–14.02); the page installs its own `cache.manifest` automatically. |
+| **1352** | Open `1352/index.html` (GoldHEN `v2.4b19.2` Latest / `v2.4b18.12` Stable for 13.02–13.52); the page installs its own `cache.manifest` automatically, cache updates require a tap to reload. |
+| **1402** | Open `1402/index.html` (GoldHEN `v2.4b19.2` Latest / `v2.4b18.12` Stable for 14.00–14.02); the page installs its own `cache.manifest` automatically. |
 
 After the first successful cache installation, close and reopen the PS4 browser when the page instructs you to do so. If a page still serves an older layout or script, clear the host's browser data and repeat the cache installation.
 
@@ -258,19 +260,19 @@ RIKÉ // PS4 HOSTS
 
 | Path | GoldHEN build |
 | --- | --- |
-| `505/goldhen_2.4b18.14.bin` | v2.4b18.14 (Latest) |
+| `505/goldhen_2.4b19.2.bin` | v2.4b19.2 (Latest) |
 | `505/goldhen_2.4b18.12.bin` | v2.4b18.12 (Stable) |
-| `672/goldhen_2.4b18.14.bin` | v2.4b18.14 |
-| `700/goldhen_2.4b18.14.bin` | v2.4b18.14 |
-| `900/goldhen.bin` | v2.4b18.14 (Latest) |
+| `672/goldhen_2.4b19.2.bin` | v2.4b19.2 |
+| `700/goldhen_2.4b19.2.bin` | v2.4b19.2 |
+| `900/goldhen.bin` | v2.4b19.2 (Latest) |
 | `900/goldhen10.bin` | v2.4b18.12 (Stable) |
-| `css/latest/src/payload.bin` | v2.4b18.14 (Latest) |
+| `css/latest/src/payload.bin` | v2.4b19.2 (Latest) |
 | `css/stable/src/payload.bin` | v2.4b18.12 (Stable) |
-| `1300/payload.bin` | v2.4b18.14 (Latest) |
+| `1300/payload.bin` | v2.4b19.2 (Latest) |
 | `1300/payload12.bin` | v2.4b18.12 (Stable) |
-| `1352/goldhen.bin` | v2.4b18.14 (Latest) |
+| `1352/goldhen.bin` | v2.4b19.2 (Latest) |
 | `1352/goldhen12.bin` | v2.4b18.12 (Stable) |
-| `1402/goldhen_2.4b18.14.bin` | v2.4b18.14 (Latest) |
+| `1402/goldhen_2.4b19.2.bin` | v2.4b19.2 (Latest) |
 | `1402/goldhen_2.4b18.12.bin` | v2.4b18.12 (Stable) |
 
 The suffix `5` in historical filenames (`cache5.html`, `index5.html`, `loader5.js`, `PSPulse5.*`) identifies the previous-build route; it is not a version label. The 9.00–9.60 selector maps Latest to `cache.html` / `index.html` and Stable to `cache5.html` / `index5.html`. Device compatibility still requires hardware testing. No binaries were modified beyond the GoldHEN version swap described above.

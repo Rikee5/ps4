@@ -1,0 +1,11 @@
+CACHE MANIFEST
+# rike-goldhen-b192-20261222
+# 1404hen PC-server instructions page; exploit itself runs from the PC server, not AppCache
+
+CACHE:
+index.html
+../favicon.png
+goldhen_2.4b19.2.bin
+
+NETWORK:
+*

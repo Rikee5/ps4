@@ -134,10 +134,10 @@
         <h2 data-i18n-html="availHeading">الإصدارات <span>المتاحة</span></h2>
         <p class="note" data-i18n="availNote">استخدم مفاتيح الأسهم للتنقل واضغط Enter للاختيار.</p>
         <div class="version-grid">
-            <div class="version-card latest" onclick="selectVersion('v2.4b18.14')" tabindex="0"
+            <div class="version-card latest" onclick="selectVersion('v2.4b19.2')" tabindex="0"
                 data-version="latest">
                 <span class="version-badge" data-i18n="badgeLatest">الأحدث</span>
-                <span class="version-title">GoldHEN <span class="version-number">v2.4b18.14</span></span>
+                <span class="version-title">GoldHEN <span class="version-number">v2.4b19.2</span></span>
                 <span class="version-description" data-i18n="descLatest">أحدث إصدار مع ثبات محسّن وميزات جديدة وتوافق أفضل. يُنصح به لمعظم المستخدمين.</span>
                 <span class="card-action" data-i18n="cardAction">اختر &#8592;</span>
             </div>
@@ -178,7 +178,7 @@
             try { localStorage.setItem('selectedGoldHENVersion', version); } catch (error) {}
 
             // Redirect to appropriate cache page based on version
-            if (version === 'v2.4b18.14') {
+            if (version === 'v2.4b19.2') {
                 window.location.href = 'latest/index.html';
             } else if (version === 'v2.4b18.12') {
                 window.location.href = 'stable/index.html';
